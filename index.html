@@ -557,6 +557,71 @@
     .nav-item > span:last-child { font-size: 11px; }
   }
 
+
+
+/* ===== PAM — Oq & Ko'k zamonaviy mobil dizayn ===== */
+:root{--blue:#2563eb;--blue-dark:#1d4ed8;--blue-bg:#eaf2ff;--bg:#f3f7ff;--border:#e3ebf8;--shadow-md:0 8px 24px rgba(37,99,235,.08)}
+body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fixed!important}
+.app-header{background:#fff!important;border-radius:0 0 26px 26px;box-shadow:0 8px 28px rgba(37,99,235,.10)!important;border:0!important}
+.pam-logo-box{background:linear-gradient(135deg,#3b82f6,#1d4ed8)!important;border-radius:15px!important;box-shadow:0 8px 18px rgba(37,99,235,.35)!important}
+.bell-btn{background:#eaf2ff!important;border:0!important;border-radius:14px!important;color:#2563eb!important}
+.welcome-box{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 50%,#60a5fa 100%)!important;border-radius:26px!important;box-shadow:0 16px 36px rgba(37,99,235,.30)!important}
+.welcome-box::after{content:'';position:absolute;left:-30px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.card{border:0!important;border-radius:24px!important;box-shadow:0 10px 30px rgba(37,99,235,.08)!important}
+.section-title{border-bottom:1px solid #edf2fb!important;color:#1e3a8a!important}
+.section-title .st-icon{width:34px!important;height:34px!important;border-radius:11px!important;box-shadow:0 5px 12px rgba(37,99,235,.25)}
+.section-title .st-icon .ico{width:17px!important;height:17px!important}
+.section-title.purple .st-icon,.section-title.orange .st-icon,.section-title.green .st-icon{background:linear-gradient(135deg,#3b82f6,#1d4ed8)!important}
+/* Statistika */
+.stat-card{border:0!important;border-radius:20px!important;box-shadow:0 8px 22px rgba(37,99,235,.08)!important;background:#fff}
+.stat-card .stat-icon{width:42px!important;height:42px!important;border-radius:14px!important}
+/* Katta balans kartalar: oq + rangli yuqori chiziq */
+.balance-box{background:#fff!important;border:0!important;border-top:4px solid #2563eb!important;border-radius:22px!important;box-shadow:0 10px 28px rgba(37,99,235,.09)!important}
+.balance-box.green{border-top-color:#10b981!important}.balance-box.orange{border-top-color:#f97316!important}
+.balance-box.purple{border-top-color:#8b5cf6!important}.balance-box.teal{border-top-color:#14b8a6!important}
+.balance-box .bb-icon{width:50px!important;height:50px!important;border-radius:16px!important;box-shadow:0 8px 18px rgba(15,23,42,.15)}
+.balance-box.blue .bb-icon{background:linear-gradient(135deg,#3b82f6,#1d4ed8)!important}
+.balance-box .amount{font-size:28px!important}
+/* Karta ko'rinishlari */
+.qarzdor-card,.moy-card,.taminotchi-card,.tolov-item,.kassa-item,.ichki-item{border:1px solid #e6eefb!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(37,99,235,.07)!important}
+.q-name,.tc-name{font-size:16px!important;color:#0f2a5c}
+.q-money,.tc-money{background:#f3f7ff!important;border:0!important;border-radius:16px!important}
+.q-badge,.tc-badge{border-radius:12px!important}
+/* HAR BIR MA'LUMOT IKONKASI — rangli yumaloq chip */
+.q-info,.q-phone,.tc-nima,.tc-phone{display:flex!important;align-items:center;gap:0;line-height:1.4}
+.q-info .emoji-icon,.q-phone .emoji-icon,.tc-nima .emoji-icon,.tc-phone .emoji-icon{width:30px!important;height:30px!important;padding:7px;border-radius:10px;margin-right:10px!important;flex-shrink:0;background:#e5efff;color:#2563eb;stroke:currentColor}
+.emoji-icon:has(path[d^="M5 3h4l2 5"]){background:#dbeafe!important;color:#2563eb!important}
+.emoji-icon:has(path[d^="M20 10c0 5"]){background:#fee2e2!important;color:#ef4444!important}
+.emoji-icon:has(path[d^="m12 3 9 5"]){background:#fef3c7!important;color:#d97706!important}
+.emoji-icon:has(path[d^="M16 2v4"]){background:#ede9fe!important;color:#7c3aed!important}
+.emoji-icon:has(path[d^="m5 11 2-5"]){background:#e0f2fe!important;color:#0284c7!important}
+.emoji-icon:has(path[d^="M12 2s6 7"]){background:#ffedd5!important;color:#ea580c!important}
+.emoji-icon:has(path[d^="m19 9-5"]){background:#d1fae5!important;color:#059669!important}
+.emoji-icon:has(path[d^="M6 2h9l5 5"]){background:#f1f5f9!important;color:#475569!important}
+.q-actions .emoji-icon,.tc-actions .emoji-icon,.btn .emoji-icon,.chip .emoji-icon,.segment .emoji-icon,.tc-tabs .emoji-icon,.label .emoji-icon,.quick-btn .emoji-icon,.alert-banner .emoji-icon,.moy-history-btn .emoji-icon{background:none!important;padding:0!important;width:17px!important;height:17px!important;margin-right:5px!important;color:inherit!important}
+.label .emoji-icon{width:15px!important;height:15px!important}
+/* Tugmalar va input */
+.btn{border-radius:16px!important;min-height:50px}.qa-btn{border-radius:12px!important}
+.quick-btn{border-radius:20px!important}
+.form-control{border:1.5px solid #dbe7fb!important;background:#f8fbff!important;border-radius:16px!important}
+.form-control:focus{background:#fff!important;border-color:#3b82f6!important;box-shadow:0 0 0 4px rgba(59,130,246,.14)!important}
+.chip{border:0!important;background:#fff!important;box-shadow:0 3px 10px rgba(37,99,235,.08)}
+.chip.active{background:linear-gradient(135deg,#3b82f6,#1d4ed8)!important;color:#fff!important}
+.segment,.tc-tabs{border:0!important;background:#fff!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(37,99,235,.08)}
+.modal-sheet{border-radius:30px 30px 0 0!important}
+.modal-title .mt-icon{background:#eaf2ff!important;color:#2563eb!important;border-radius:13px!important}
+/* Pastki navigatsiya — suzuvchi oq panel, ko'k ikonkalar */
+@media(max-width:899px){
+ body{padding-bottom:calc(112px + var(--safe-bottom))!important}
+ .bottom-nav{left:12px!important;right:12px!important;bottom:calc(10px + var(--safe-bottom))!important;border:0!important;border-radius:28px!important;padding:8px 6px!important;box-shadow:0 14px 40px rgba(30,64,175,.22)!important;background:rgba(255,255,255,.97)!important}
+ .fab{bottom:calc(104px + var(--safe-bottom))!important;right:18px;border-radius:50%!important;width:56px;height:56px}
+}
+.nav-item[data-page] .nav-icon{background:#eef4ff!important;box-shadow:none!important;border-radius:14px!important}
+.nav-item[data-page] .nav-icon .ico{stroke:#2563eb!important;filter:none!important}
+.nav-item[data-page].active .nav-icon{background:linear-gradient(145deg,#3b82f6,#1d4ed8)!important;box-shadow:0 8px 18px rgba(37,99,235,.40)!important}
+.nav-item[data-page].active .nav-icon .ico{stroke:#fff!important}
+.nav-item.active{color:#1d4ed8!important}
+
 </style>
 </head>
 <body>
