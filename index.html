@@ -400,6 +400,163 @@
     .modal-sheet { border-radius: 22px; max-width: 540px; padding: 28px; }
     .quick-actions { grid-template-columns: repeat(5, 1fr); }
   }
+
+  /* PAM modern visual refresh */
+  :root{--blue:#1769e8;--blue-dark:#104fc0;--blue-bg:#edf5ff;--bg:#f4f7fc;--card:#fff;--text:#142238;--text-muted:#64748b;--border:#e5ebf4;--shadow-sm:0 3px 12px rgba(20,48,90,.045);--shadow-md:0 8px 24px rgba(20,48,90,.07);--shadow-lg:0 18px 45px rgba(20,48,90,.11)}
+  body{background:radial-gradient(ellipse at 8% 0%,#eaf2ff 0,transparent 32%),#f5f8fd;color:var(--text)}
+  .app-header{background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid #e7edf6;box-shadow:0 5px 24px rgba(18,49,91,.055);padding:14px 20px}
+  .pam-logo-box{width:48px;height:44px;border-radius:14px;font-size:20px;box-shadow:0 8px 18px rgba(37,99,235,.22)}
+  .header-title{font-size:14px;letter-spacing:.2px}.header-sub{font-size:10px;letter-spacing:.25px}
+  .page{padding:18px;max-width:1320px;margin:0 auto}
+  .card,.stat-card,.moy-card,.qarzdor-card,.taminotchi-card{border:1px solid #e6edf6;border-radius:20px;box-shadow:0 7px 24px rgba(26,55,98,.055);transition:transform .2s,box-shadow .2s}
+  .card{padding:20px}.card:hover,.moy-card:hover,.stat-card:hover{box-shadow:0 13px 32px rgba(26,55,98,.09)}
+  .section-title{font-size:12px;letter-spacing:1px;border-bottom:1px solid #eaf0f8;padding-bottom:13px}
+  .welcome-box{border-radius:24px;padding:26px;background:linear-gradient(120deg,#1557c0 0%,#2679ef 55%,#60a5fa 100%);box-shadow:0 16px 34px rgba(37,99,235,.22)}
+  .welcome-box h2{font-size:22px}.welcome-box p{font-size:13px}
+  .stat-card{padding:18px}.stat-card .stat-num{font-size:26px}
+  .form-control{border:1.5px solid #dce5f1;border-radius:13px;background:#fbfdff;padding:14px 15px}
+  .form-control:focus{background:#fff;border-color:#4388ed;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+  .btn,.quick-btn{border-radius:13px;letter-spacing:.1px}
+  .btn{min-height:48px}.chip{border-width:1px}
+  .bottom-nav{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-color:#e5ebf4}
+  .nav-item{font-size:10px}.nav-item.active{color:#1769e8}
+  .moy-card{padding:19px;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%)}
+  .moy-card::before{height:5px}
+  .moy-card .q-name{font-size:16px}
+  .moy-card .q-info{font-size:12px;margin:8px 0}
+  .moy-card .q-actions{margin-top:15px;gap:8px}
+  .moy-card .qa-btn{min-height:40px;border-radius:11px;font-size:11px}
+  .moy-history-btn{width:100%;margin-top:9px;padding:11px;border:1px solid #cfe0fa;border-radius:11px;background:#f1f7ff;color:#1557c0;font:800 12px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .moy-history-btn:active{transform:scale(.98)}
+  .moy-history-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f7}
+  .moy-history-row:last-child{border-bottom:0}
+  .moy-history-dot{width:10px;height:10px;margin-top:5px;border-radius:50%;background:#2679ef;box-shadow:0 0 0 4px #e7f1ff;flex-shrink:0}
+  .moy-history-content{flex:1;min-width:0}
+  .moy-history-date{font-size:11px;color:#64748b;font-weight:700;margin-bottom:4px}
+  .moy-history-km{font-size:14px;font-weight:900;color:#142238}
+  .moy-history-next{font-size:11px;color:#1769e8;font-weight:700;margin-top:4px}
+  .moy-history-note{font-size:11px;color:#64748b;margin-top:4px}
+  @media(min-width:900px){.page{padding:26px 34px}.card{padding:24px}.moy-card{padding:22px}}
+
+
+  /* Zamonaviy yumaloq input dizayni */
+  .form-group { margin-bottom: 17px; }
+  .form-group label {
+    margin: 0 0 8px 5px;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .65px;
+  }
+  .form-control {
+    min-height: 50px;
+    width: 100%;
+    padding: 13px 19px;
+    border: 1.5px solid #dbe5f2;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    color: #172554;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .035), inset 0 1px 2px rgba(255,255,255,.9);
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .2s ease;
+  }
+  .form-control:hover { border-color: #b8ccef; background: #fff; }
+  .form-control:focus {
+    border-color: #4385f5;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(59,130,246,.12), 0 5px 16px rgba(37,99,235,.08);
+  }
+  .form-control::placeholder { color: #a8b5c7; font-weight: 500; }
+  .form-control[readonly] { background: #eff6ff; border-color: #c9dcff; }
+  .form-control.error { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.10); }
+  select.form-control {
+    padding-right: 44px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364778f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 17px center;
+  }
+  textarea.form-control {
+    min-height: 112px;
+    border-radius: 22px;
+    padding: 15px 18px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  .search-box .form-control {
+    min-height: 52px;
+    border-radius: 999px;
+    background: #fff;
+    border-color: #dce6f3;
+    box-shadow: 0 5px 18px rgba(15,23,42,.045);
+  }
+  .search-box .search-icon { left: 18px; }
+  .input-hint { padding-left: 7px; font-size: 10px; }
+  /* Telefon prefiksi bilan yonma-yon turgan inputning shaklini saqlash */
+  #editQarzdorPhoneDigits.form-control { min-height: 46px; border-radius: 0 !important; padding-left: 13px; }
+  @media (max-width: 480px) {
+    .form-control { min-height: 49px; font-size: 13px; padding: 12px 17px; }
+    .form-group { margin-bottom: 15px; }
+  }
+
+
+  .emoji-icon { width: 17px; height: 17px; margin-right: 5px; vertical-align: -3px; color: currentColor; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .qa-btn .emoji-icon, .tc-btn .emoji-icon, .i-del .emoji-icon { width: 17px; height: 17px; margin: 0; vertical-align: middle; }
+  .label .emoji-icon { width: 16px; height: 16px; }
+
+  /* Rangli, zamonaviy bo'lim ikonkalari — emoji emas, SVG */
+  .bottom-nav {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid #e8eef7;
+  }
+  .nav-item {
+    gap: 6px;
+    padding: 7px 3px 8px;
+    color: #718096;
+    transition: transform .22s ease, color .22s ease;
+  }
+  .nav-item .nav-icon {
+    width: 39px;
+    height: 34px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(15,23,42,.13), inset 0 1px 0 rgba(255,255,255,.28);
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+  }
+  .nav-item .nav-icon .ico {
+    width: 20px;
+    height: 20px;
+    stroke: #fff;
+    stroke-width: 2;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+  }
+  .nav-item[data-page="dashboard"] .nav-icon { background: linear-gradient(145deg,#38bdf8,#2563eb); }
+  .nav-item[data-page="qarzdorlar"] .nav-icon { background: linear-gradient(145deg,#fb7185,#e11d48); }
+  .nav-item[data-page="moy"] .nav-icon { background: linear-gradient(145deg,#a78bfa,#7c3aed); }
+  .nav-item[data-page="kassa"] .nav-icon { background: linear-gradient(145deg,#34d399,#059669); }
+  .nav-item[data-page="rasxodlar"] .nav-icon { background: linear-gradient(145deg,#fbbf24,#ea580c); }
+  .nav-item[data-page="settings"] .nav-icon { background: linear-gradient(145deg,#64748b,#334155); }
+  .nav-item.active { color: #172554; }
+  .nav-item.active .nav-icon {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 7px 16px rgba(37,99,235,.22), inset 0 1px 0 rgba(255,255,255,.35);
+    filter: saturate(1.15);
+  }
+  .nav-item.active::before { display: none; }
+  .nav-item:active .nav-icon { transform: scale(.93); }
+  .nav-item > span:last-child { font-size: 10px; letter-spacing: .1px; }
+  .nav-item .nav-badge { top: 0; right: calc(50% - 27px); }
+  @media (min-width: 700px) {
+    .nav-item .nav-icon { width: 42px; height: 36px; border-radius: 13px; }
+    .nav-item > span:last-child { font-size: 11px; }
+  }
+
 </style>
 </head>
 <body>
@@ -431,7 +588,7 @@
   <div id="alertBanner"></div>
   <div class="balance-box blue">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
-    <div class="label">💰 KASSA BALANSI</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h.01"/></g></svg> KASSA BALANSI</div>
     <div class="amount" id="kassaBalance">0 so'm</div>
     <div class="sub">Kirim: <span id="kassaKirim" style="color:#059669;">0</span> | Chiqim: <span id="kassaChiqim" style="color:#dc2626;">0</span></div>
   </div>
@@ -457,7 +614,7 @@
       <div class="stat-label">Rasxod</div>
     </div>
   </div>
-  <div class="card" id="dashboardCharts"><div class="section-title"><span class="st-icon">📊</span> Qarz va rasxod statistikasi</div>
+  <div class="card" id="dashboardCharts"><div class="section-title"><span class="st-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></g></svg></span> Qarz va rasxod statistikasi</div>
     <div class="stats-donut-grid">
       <div class="stats-donut-card"><div class="stats-donut-title">Qarzdorlar</div><div class="stats-donut" id="debtDonut"><div class="stats-donut-hole"><b id="debtDonutCount">0</b><span>ta qarz</span></div></div><div class="donut-legend"><span><i style="background:#2563eb"></i> Qoldiq qarz</span><b id="debtDonutValue">0 so'm</b></div><div class="donut-legend"><span><i style="background:#10b981"></i> To'langan</span><b id="paidDonutValue">0 so'm</b></div></div>
       <div class="stats-donut-card"><div class="stats-donut-title">Rasxodlar</div><div class="stats-donut" id="expenseDonut"><div class="stats-donut-hole"><b id="expenseDonutCount">0</b><span>ta yozuv</span></div></div><div class="donut-legend"><span><i style="background:#f97316"></i> Ta'minotchi</span><b id="expenseExternalValue">0 ta</b></div><div class="donut-legend"><span><i style="background:#8b5cf6"></i> Ichki</span><b id="expenseInternalValue">0 ta</b></div></div>
@@ -465,23 +622,23 @@
   </div>
   <div class="balance-box green">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-    <div class="label">📊 UMUMIY QOLDIQ QARZ</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></g></svg> UMUMIY QOLDIQ QARZ</div>
     <div class="amount" id="statQarzSumma">0 so'm</div>
   </div>
   <div class="balance-box orange">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-    <div class="label">🚚 TA'MINOTCHILARGA QARZIMIZ</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></g></svg> TA'MINOTCHILARGA QARZIMIZ</div>
     <div class="amount" id="statTaminotchiQarz">0</div>
   </div>
   <div class="balance-box teal" id="dokonHisobBox" style="display:none;">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-    <div class="label">💎 DO'KON HISOBIDA (HAQDORLIK)</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m6 3-4 6 10 13L22 9l-4-6zM2 9h20M6 3l6 19 6-19"/></g></svg> DO'KON HISOBIDA (HAQDORLIK)</div>
     <div class="amount" id="statDokonHaqdor">0</div>
     <div class="sub" style="color:#115e59;">Ta'minotchilarga oshiq to'langan summa</div>
   </div>
   <div class="balance-box purple">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m10 0h6"/></svg></div>
-    <div class="label">🛢 MOY ALMASHTIRISH KUTAYOTGANLAR</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> MOY ALMASHTIRISH KUTAYOTGANLAR</div>
     <div class="amount" id="statMoy">0 ta</div>
   </div>
   <div class="ping-toggle" id="pingToggle" onclick="togglePing()">
@@ -512,9 +669,9 @@
   <div class="filter-chips">
     <button class="chip active" data-filter="active">Faol</button>
     <button class="chip" data-filter="all">Barchasi</button>
-    <button class="chip" data-filter="today">🔥 Bugun</button>
+    <button class="chip" data-filter="today"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-8 0 3-2 4-2 4 0-4-2-7-4-9 0 5-5 8-5 13 0 4 3 7 8 7z"/></g></svg> Bugun</button>
     <button class="chip" data-filter="overdue">Muddati o'tgan</button>
-    <button class="chip" data-filter="paid">✅ To'langan</button>
+    <button class="chip" data-filter="paid"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> To'langan</button>
   </div>
   <div id="qarzdorlarList"></div>
 </section>
@@ -536,8 +693,8 @@
 
 <section class="page" id="page-moy">
   <div class="segment" id="moySegment">
-    <button class="active" data-moy-tab="kutayotgan" onclick="switchMoyTab('kutayotgan')">🔔 Kutayotgan</button>
-    <button data-moy-tab="barchasi" onclick="switchMoyTab('barchasi')">📋 Barchasi</button>
+    <button class="active" data-moy-tab="kutayotgan" onclick="switchMoyTab('kutayotgan')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></g></svg> Kutayotgan</button>
+    <button data-moy-tab="barchasi" onclick="switchMoyTab('barchasi')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 9h8M8 13h8M8 17h5"/></g></svg> Barchasi</button>
   </div>
   <div class="card">
     <div class="section-title purple" id="moyFormTitle">
@@ -554,19 +711,19 @@
     </div>
 
     <div style="background:var(--purple-bg);padding:14px;border-radius:12px;border:1px solid #ddd6fe;margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:800;color:var(--purple);margin-bottom:10px;">🛢 HOZIRGI MOY QUYILGAN</div>
+      <div style="font-size:11px;font-weight:800;color:var(--purple);margin-bottom:10px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> HOZIRGI MOY QUYILGAN</div>
       <div class="form-group"><label>Hozirgi probeg (km) *</label><input type="text" inputmode="numeric" class="form-control" id="moyProbeg" placeholder="125000"><div class="input-hint" id="moyProbegHint"></div></div>
       <div class="form-group" style="margin-bottom:0;"><label>Moy quyilgan sana *</label><input type="date" class="form-control" id="moyKun"></div>
     </div>
 
     <div style="background:var(--warning-bg);padding:14px;border-radius:12px;border:1px solid #fde68a;margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:800;color:#92400e;margin-bottom:10px;">🔔 KEYINGI ALMASHTIRISH</div>
+      <div style="font-size:11px;font-weight:800;color:#92400e;margin-bottom:10px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></g></svg> KEYINGI ALMASHTIRISH</div>
       <div class="form-group"><label>Keyingi probeg (km) *</label><input type="text" inputmode="numeric" class="form-control" id="moyNextProbeg" placeholder="135000"><div class="input-hint" id="moyNextProbegHint"></div></div>
       <div class="form-group" style="margin-bottom:0;"><label>Keyingi sana *</label><input type="date" class="form-control" id="moyNextDate"><div class="input-hint">Shu kuni va probeg yetganda eslatma chiqadi</div></div>
     </div>
 
     <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="moyIzoh" placeholder="5W-30 sintetik"></div>
-    <button class="btn btn-purple" id="moySaveBtn" onclick="addMoyClient()">🛢 Mijozni qo'shish</button>
+    <button class="btn btn-purple" id="moySaveBtn" onclick="addMoyClient()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> Mijozni qo'shish</button>
     <button type="button" class="btn btn-danger" style="margin-top:10px;display:none;" id="moyCancelEditBtn" onclick="cancelMoyEdit()">Bekor qilish</button>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
@@ -589,7 +746,7 @@
 <section class="page" id="page-kassa">
   <div class="balance-box blue">
     <div class="bb-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg></div>
-    <div class="label">💰 KASSA BALANSI</div>
+    <div class="label"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h.01"/></g></svg> KASSA BALANSI</div>
     <div class="amount" id="kassaBalance2">0 so'm</div>
     <div class="sub">Kirim: <span id="kassaKirim2" style="color:#059669;">0</span> | Chiqim: <span id="kassaChiqim2" style="color:#dc2626;">0</span></div>
   </div>
@@ -608,8 +765,8 @@
     <div class="form-group"><label>Summa *</label><input type="text" inputmode="decimal" class="form-control" id="kassaSumma" placeholder="0"><div class="input-hint" id="kassaSummaHint"></div></div>
     <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="kassaIzoh" placeholder="Bugungi savdo"></div>
     <div class="quick-actions" style="grid-template-columns:1fr 1fr;">
-      <button class="btn btn-success" onclick="kassaKirim()">➕ Kirim</button>
-      <button class="btn btn-danger" onclick="kassaChiqimModal()">➖ Chiqim</button>
+      <button class="btn btn-success" onclick="kassaKirim()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Kirim</button>
+      <button class="btn btn-danger" onclick="kassaChiqimModal()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></g></svg> Chiqim</button>
     </div>
   </div>
   <div class="card">
@@ -623,13 +780,13 @@
 
 <section class="page" id="page-rasxodlar">
   <div class="segment" id="rasxodSegment">
-    <button class="active" data-rasxod-tab="tashqi" onclick="switchRasxodTab('tashqi')">🚚 Ta'minotchi</button>
-    <button data-rasxod-tab="ichki" onclick="switchRasxodTab('ichki')">🏢 Ichki</button>
+    <button class="active" data-rasxod-tab="tashqi" onclick="switchRasxodTab('tashqi')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></g></svg> Ta'minotchi</button>
+    <button data-rasxod-tab="ichki" onclick="switchRasxodTab('ichki')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/></g></svg> Ichki</button>
   </div>
   <div id="tab-tashqi">
     <div class="tc-tabs" id="tcTabs">
-      <button class="active qarzli-tab" data-tctab="qarzli" onclick="switchTCTab('qarzli')">📦 Qarzli <span class="tab-count" id="tcCountQarzli">0</span></button>
-      <button data-tctab="tolangan" class="tolangan-tab" onclick="switchTCTab('tolangan')">✅ Yopilgan <span class="tab-count" id="tcCountTolangan">0</span></button>
+      <button class="active qarzli-tab" data-tctab="qarzli" onclick="switchTCTab('qarzli')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg> Qarzli <span class="tab-count" id="tcCountQarzli">0</span></button>
+      <button data-tctab="tolangan" class="tolangan-tab" onclick="switchTCTab('tolangan')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Yopilgan <span class="tab-count" id="tcCountTolangan">0</span></button>
     </div>
     <div class="card">
       <div class="section-title orange">
@@ -649,7 +806,7 @@
       <div class="form-group"><label>Jami summa *</label><input type="text" inputmode="decimal" class="form-control" id="tashqiJami" placeholder="0"><div class="input-hint" id="tashqiJamiHint"></div></div>
       <div class="form-group"><label>Berildi (hozir to'langan)</label><input type="text" inputmode="decimal" class="form-control" id="tashqiBerildi" placeholder="0"><div class="input-hint" id="tashqiBerildiHint"></div></div>
       <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="tashqiIzoh"></div>
-      <button class="btn btn-warning" onclick="addTashqi()">📥 Qo'shish</button>
+      <button class="btn btn-warning" onclick="addTashqi()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></g></svg> Qo'shish</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
       <div class="stat-card" style="border-left:4px solid #f59e0b;">
@@ -677,7 +834,7 @@
       <div class="form-group"><label>Summa *</label><input type="text" inputmode="numeric" class="form-control" id="ichkiSumma" placeholder="0"><div class="input-hint" id="ichkiSummaHint"></div></div>
       <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="ichkiIzoh"></div>
       <div class="form-group"><label>Sana</label><input type="date" class="form-control" id="ichkiSana"></div>
-      <button class="btn btn-info" onclick="addIchki()">📥 Qo'shish</button>
+      <button class="btn btn-info" onclick="addIchki()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></g></svg> Qo'shish</button>
     </div>
     <div class="stat-card" style="border-left:4px solid #6366f1;margin-bottom:14px;">
       <div style="font-size:10px;color:var(--text-muted);font-weight:800;text-transform:uppercase;margin-bottom:6px;">Jami ichki rasxod</div>
@@ -706,7 +863,7 @@
       <div class="form-group"><label>Olingan maxsulot *</label><input type="text" class="form-control" id="maxsulot" required></div>
       <div class="form-group"><label>Qarz summasi (so'm) *</label><input type="text" inputmode="numeric" class="form-control" id="summa" required><div class="input-hint" id="summaHint"></div></div>
       <div class="form-group"><label>Qaytarish muddati *</label><input type="date" class="form-control" id="muddat" required></div>
-      <button type="submit" class="btn btn-primary" id="saqlashBtn">💾 Saqlash</button>
+      <button type="submit" class="btn btn-primary" id="saqlashBtn"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button>
       <button type="button" class="btn btn-danger" style="margin-top:10px;display:none;" id="cancelRenewBtn" onclick="cancelRenew()">Bekor qilish</button>
     </form>
   </div>
@@ -722,7 +879,7 @@
       <code style="color:var(--blue);font-weight:700;">{familiya}</code> <code style="color:var(--blue);font-weight:700;">{ismi}</code> <code style="color:var(--blue);font-weight:700;">{maxsulot}</code> <code style="color:var(--blue);font-weight:700;">{summa}</code> <code style="color:var(--blue);font-weight:700;">{tolangan}</code> <code style="color:var(--blue);font-weight:700;">{qoldiq}</code> <code style="color:var(--blue);font-weight:700;">{muddat}</code>
     </div>
     <div class="form-group"><label>SMS matni</label><textarea id="smsTemplate" class="form-control" rows="6" style="font-size:13px;line-height:1.6;"></textarea></div>
-    <button class="btn btn-success" onclick="saveSmsTemplate()">💾 Saqlash</button>
+    <button class="btn btn-success" onclick="saveSmsTemplate()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button>
   </div>
   <div class="card">
     <div class="section-title purple">
@@ -733,7 +890,7 @@
       <code style="color:var(--purple);font-weight:700;">{ism}</code> <code style="color:var(--purple);font-weight:700;">{marka}</code> <code style="color:var(--purple);font-weight:700;">{raqam}</code> <code style="color:var(--purple);font-weight:700;">{manzil}</code> <code style="color:var(--purple);font-weight:700;">{probeg}</code> <code style="color:var(--purple);font-weight:700;">{keyingi_probeg}</code> <code style="color:var(--purple);font-weight:700;">{keyingi_sana}</code>
     </div>
     <div class="form-group"><label>SMS matni</label><textarea id="moySmsTemplate" class="form-control" rows="5" style="font-size:13px;line-height:1.6;"></textarea></div>
-    <button class="btn btn-purple" onclick="saveMoySmsTemplate()">💾 Saqlash</button>
+    <button class="btn btn-purple" onclick="saveMoySmsTemplate()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button>
   </div>
   <div class="card">
     <div class="section-title">
@@ -745,7 +902,7 @@
       <span id="pingLabel2">Ping eslatma: O'chiq</span>
       <div class="switch"></div>
     </div>
-    <button class="btn btn-primary" style="margin-top:10px;" onclick="testPing()">🔔 Sinash</button>
+    <button class="btn btn-primary" style="margin-top:10px;" onclick="testPing()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></g></svg> Sinash</button>
   </div>
   <div class="card">
     <div class="section-title">
@@ -753,14 +910,14 @@
       Ilova haqida
     </div>
     <div style="font-size:12px;color:var(--text-muted);line-height:2;">
-      <div>📱 <b style="color:var(--text);">PAM Nasiya</b> — v19.0</div>
-      <div>🏢 POP AUTO MAKON</div>
-      <div>🛢 Moy — qo'lda probeg + sana</div>
-      <div>💰 Nasiya, Kassa, Rasxod</div>
-      <div>💎 Do'kon hisobi (haqdorlik)</div>
-      <div>✏️ Ta'minotchi tahrirlash</div>
-      <div>💵 Ortiqcha to'lov = haqdorlik</div>
-      <div>📌 Haqdorlar Qarzli tabda qoladi</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></g></svg> <b style="color:var(--text);">PAM Nasiya</b> — v19.0</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/></g></svg> POP AUTO MAKON</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> Moy — qo'lda probeg + sana</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h.01"/></g></svg> Nasiya, Kassa, Rasxod</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m6 3-4 6 10 13L22 9l-4-6zM2 9h20M6 3l6 19 6-19"/></g></svg> Do'kon hisobi (haqdorlik)</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m4 16-.8 4.8L8 20l12-12-4-4L4 16zM14.5 5.5l4 4"/></g></svg>️ Ta'minotchi tahrirlash</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></g></svg> Ortiqcha to'lov = haqdorlik</div>
+      <div><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2"/></g></svg> Haqdorlar Qarzli tabda qoladi</div>
     </div>
   </div>
 </section>
@@ -794,13 +951,13 @@
   </button>
 </nav>
 
-<div class="modal-overlay" id="editQarzdorPhoneModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--purple);"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></div>Qarzdor telefon raqamini o'zgartirish</div><p class="modal-desc">+998 kodi avtomatik qo'yiladi. Qolgan 9 ta raqamni kiriting.</p><div class="form-group"><label>Telefon raqami</label><div style="display:flex;align-items:center;border:2px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;"><span style="padding:13px 12px;background:var(--blue-bg);color:var(--blue);font-size:14px;font-weight:800;border-right:1px solid var(--border);">+998</span><input type="tel" inputmode="numeric" autocomplete="tel-national" class="form-control" id="editQarzdorPhoneDigits" maxlength="9" placeholder="90 123 45 67" style="border:0;border-radius:0;box-shadow:none;letter-spacing:1px;"></div><div class="input-hint">Masalan: 901234567</div></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('editQarzdorPhoneModal')">Bekor</button><button class="btn btn-purple" id="editQarzdorPhoneBtn" onclick="saveQarzdorPhone()">💾 Saqlash</button></div></div></div>
+<div class="modal-overlay" id="editQarzdorPhoneModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--purple);"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></div>Qarzdor telefon raqamini o'zgartirish</div><p class="modal-desc">+998 kodi avtomatik qo'yiladi. Qolgan 9 ta raqamni kiriting.</p><div class="form-group"><label>Telefon raqami</label><div style="display:flex;align-items:center;border:2px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;"><span style="padding:13px 12px;background:var(--blue-bg);color:var(--blue);font-size:14px;font-weight:800;border-right:1px solid var(--border);">+998</span><input type="tel" inputmode="numeric" autocomplete="tel-national" class="form-control" id="editQarzdorPhoneDigits" maxlength="9" placeholder="90 123 45 67" style="border:0;border-radius:0;box-shadow:none;letter-spacing:1px;"></div><div class="input-hint">Masalan: 901234567</div></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('editQarzdorPhoneModal')">Bekor</button><button class="btn btn-purple" id="editQarzdorPhoneBtn" onclick="saveQarzdorPhone()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button></div></div></div>
 
-<div class="modal-overlay" id="smsModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>SMS yuborish</div><textarea id="smsText" class="form-control" rows="10" style="font-size:13px;line-height:1.6;"></textarea><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('smsModal')">Bekor</button><button class="btn btn-success" onclick="sendSms()">📤 Yuborish</button></div></div></div>
+<div class="modal-overlay" id="smsModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>SMS yuborish</div><textarea id="smsText" class="form-control" rows="10" style="font-size:13px;line-height:1.6;"></textarea><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('smsModal')">Bekor</button><button class="btn btn-success" onclick="sendSms()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg> Yuborish</button></div></div></div>
 
-<div class="modal-overlay" id="moySmsModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6"/></svg></div>Moy SMS</div><textarea id="moySmsText" class="form-control" rows="8" style="font-size:13px;line-height:1.6;"></textarea><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('moySmsModal')">Bekor</button><button class="btn btn-success" onclick="sendMoySms()">📤 Yuborish</button></div></div></div>
+<div class="modal-overlay" id="moySmsModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6"/></svg></div>Moy SMS</div><textarea id="moySmsText" class="form-control" rows="8" style="font-size:13px;line-height:1.6;"></textarea><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('moySmsModal')">Bekor</button><button class="btn btn-success" onclick="sendMoySms()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg> Yuborish</button></div></div></div>
 
-<div class="modal-overlay" id="addDebtModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Qarzga qarz qo'shish</div><div class="info-box orange" id="addDebtInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addDebtMaxsulot"></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="numeric" class="form-control" id="addDebtSumma"><div class="input-hint" id="addDebtSummaHint"></div></div><div class="form-group"><label>Yangi muddat</label><input type="date" class="form-control" id="addDebtMuddat"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addDebtModal')">Bekor</button><button class="btn btn-orange" id="addDebtBtn" onclick="confirmAddDebt()">➕ Qo'shish</button></div></div></div>
+<div class="modal-overlay" id="addDebtModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Qarzga qarz qo'shish</div><div class="info-box orange" id="addDebtInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addDebtMaxsulot"></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="numeric" class="form-control" id="addDebtSumma"><div class="input-hint" id="addDebtSummaHint"></div></div><div class="form-group"><label>Yangi muddat</label><input type="date" class="form-control" id="addDebtMuddat"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addDebtModal')">Bekor</button><button class="btn btn-orange" id="addDebtBtn" onclick="confirmAddDebt()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Qo'shish</button></div></div></div>
 
 <div class="modal-overlay" id="addTaminotchiQarzModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Ta'minotchiga yangi tovar qo'shish</div><div class="info-box orange" id="addTCQarzInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addTCQarzMaxsulot" placeholder="Ehtiyot qismlar"></div><div class="form-group">
         <label>Valyuta</label>
@@ -809,32 +966,32 @@
           <button type="button" data-curr="USD" onclick="setAddTCQarzCurr('USD')">USD $</button>
         </div>
       </div>
-      <div class="form-group"><label>Jami summa *</label><input type="text" inputmode="decimal" class="form-control" id="addTCQarzJami" placeholder="0"><div class="input-hint" id="addTCQarzJamiHint"></div></div><div class="form-group"><label>Berildi</label><input type="text" inputmode="decimal" class="form-control" id="addTCQarzBerildi" placeholder="0"><div class="input-hint" id="addTCQarzBerildiHint"></div></div><div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="addTCQarzIzoh"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addTaminotchiQarzModal')">Bekor</button><button class="btn btn-orange" id="addTCQarzBtn" onclick="confirmAddTCQarz()">➕ Qo'shish</button></div></div></div>
+      <div class="form-group"><label>Jami summa *</label><input type="text" inputmode="decimal" class="form-control" id="addTCQarzJami" placeholder="0"><div class="input-hint" id="addTCQarzJamiHint"></div></div><div class="form-group"><label>Berildi</label><input type="text" inputmode="decimal" class="form-control" id="addTCQarzBerildi" placeholder="0"><div class="input-hint" id="addTCQarzBerildiHint"></div></div><div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="addTCQarzIzoh"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addTaminotchiQarzModal')">Bekor</button><button class="btn btn-orange" id="addTCQarzBtn" onclick="confirmAddTCQarz()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Qo'shish</button></div></div></div>
 
 <div class="modal-overlay" id="editTaminotchiModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--purple);"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></div>Ta'minotchini tahrirlash</div>
   <div class="form-group"><label>Kim *</label><input type="text" class="form-control" id="editTCKim"></div>
   <div class="form-group"><label>Telefon raqami</label><input type="tel" class="form-control" id="editTCTel"></div>
   <div class="form-group"><label>Maxsulot / Nima uchun</label><input type="text" class="form-control" id="editTCNima"></div>
   <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="editTCIzoh"></div>
-  <div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('editTaminotchiModal')">Bekor</button><button class="btn btn-purple" id="editTCBtn" onclick="confirmEditTaminotchi()">💾 Saqlash</button></div></div></div>
+  <div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('editTaminotchiModal')">Bekor</button><button class="btn btn-purple" id="editTCBtn" onclick="confirmEditTaminotchi()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button></div></div></div>
 
-<div class="modal-overlay" id="tolovModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/></svg></div>To'lovni qabul qilish</div><div class="info-box" id="tolovInfoBox"></div><div class="form-group"><label>To'lanayotgan summa</label><input type="text" inputmode="numeric" class="form-control" id="tolovSumma"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('tolovModal')">Bekor</button><button class="btn btn-success" id="tolovBtn" onclick="confirmTolov()">✅ Tasdiqlash</button></div></div></div>
+<div class="modal-overlay" id="tolovModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/></svg></div>To'lovni qabul qilish</div><div class="info-box" id="tolovInfoBox"></div><div class="form-group"><label>To'lanayotgan summa</label><input type="text" inputmode="numeric" class="form-control" id="tolovSumma"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('tolovModal')">Bekor</button><button class="btn btn-success" id="tolovBtn" onclick="confirmTolov()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Tasdiqlash</button></div></div></div>
 
 <div class="modal-overlay" id="taminotchiPulModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--success);"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>To'lov qilish</div><div class="info-box" id="taminotchiInfoBox"></div>
     <div class="form-group">
       <label>To'lov turi</label>
       <div class="curr-toggle" id="tolovTurToggle" style="border-color:#10b981;background:#ecfdf5;">
-        <button type="button" class="active" data-tur="full" onclick="setTolovTur('full')" style="background:#10b981;color:#fff;">✅ To'liq to'lash</button>
-        <button type="button" data-tur="partial" onclick="setTolovTur('partial')">📝 Qisman to'lash</button>
+        <button type="button" class="active" data-tur="full" onclick="setTolovTur('full')" style="background:#10b981;color:#fff;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> To'liq to'lash</button>
+        <button type="button" data-tur="partial" onclick="setTolovTur('partial')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8m-8 4h8"/></g></svg> Qisman to'lash</button>
       </div>
     </div>
     <div id="tolovFullBox" class="info-box green">
       <div class="info-row"><span class="lbl">To'lanadigan summa</span><span class="val" id="tolovFullSumma" style="color:var(--success);font-size:16px;"></span></div>
-      <div class="info-row"><span class="lbl">To'lovdan keyin</span><span class="val" style="color:var(--text);">Qarz to'liq yopiladi ✅</span></div>
+      <div class="info-row"><span class="lbl">To'lovdan keyin</span><span class="val" style="color:var(--text);">Qarz to'liq yopiladi <svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg></span></div>
     </div>
     <div id="tolovPartialBox" style="display:none;">
       <div style="background:var(--blue-bg);padding:12px;border-radius:12px;border:1px solid #bfdbfe;margin-bottom:14px;font-size:11px;color:#1e40af;font-weight:600;line-height:1.6;">
-        💡 <b>Eslatma:</b> To'lov qarz miqdoridan oshsa, ortiqcha summa "Do'kon hisobi (haqdorlik)" da saqlanadi.
+        <svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M9 18h6m-5 4h4m-6-7a7 7 0 1 1 8 0c-1 1-1 2-1 3h-6c0-1 0-2-1-3z"/></g></svg> <b>Eslatma:</b> To'lov qarz miqdoridan oshsa, ortiqcha summa "Do'kon hisobi (haqdorlik)" da saqlanadi.
       </div>
       <div class="form-group">
         <label>To'lov valyutasi</label>
@@ -843,17 +1000,17 @@
           <button type="button" data-curr="USD" onclick="setTolovPayCurr('USD')">USD $</button>
         </div>
       </div>
-      <div class="form-group"><label>💵 To'lov summasi</label><input type="text" inputmode="decimal" class="form-control" id="taminotchiPulSumma" placeholder="0"><div class="input-hint" id="taminotchiPulHint"></div></div>
+      <div class="form-group"><label><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></g></svg> To'lov summasi</label><input type="text" inputmode="decimal" class="form-control" id="taminotchiPulSumma" placeholder="0"><div class="input-hint" id="taminotchiPulHint"></div></div>
       <div class="info-box green" id="taminotchiJamiBox" style="display:none;">
         <div class="info-row"><span class="lbl">To'lanadi</span><span class="val" id="taminotchiJamiSumma" style="color:var(--success);"></span></div>
         <div class="info-row"><span class="lbl">To'lovdan keyin holat</span><span class="val" id="taminotchiYangiQoldiq" style="color:var(--danger);"></span></div>
       </div>
     </div>
-    <div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('taminotchiPulModal')">Bekor</button><button class="btn btn-success" id="taminotchiPulBtn" onclick="confirmTaminotchiPul()">✅ To'liq to'lash</button></div></div></div>
+    <div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('taminotchiPulModal')">Bekor</button><button class="btn btn-success" id="taminotchiPulBtn" onclick="confirmTaminotchiPul()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> To'liq to'lash</button></div></div></div>
 
 <div class="modal-overlay" id="taminotchiTarixModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>Ta'minotchi tarixi</div><div id="taminotchiTarixContent"></div><div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('taminotchiTarixModal')" style="grid-column:1/-1;">Yopish</button></div></div></div>
 
-<div class="modal-overlay" id="kassaChiqimModalOverlay"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--danger);"><div class="mt-icon" style="background:#fef2f2;color:#ef4444;"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>Kassadan chiqim</div><div class="info-box"><div class="info-row"><span class="lbl">Balans</span><span class="val" id="chiqimBalans"></span></div></div><div class="form-group"><label>Valyuta</label><div class="curr-toggle" id="chiqimCurrToggle"><button type="button" class="active" data-curr="UZS" onclick="setChiqimCurr('UZS')">UZS</button><button type="button" data-curr="USD" onclick="setChiqimCurr('USD')">USD $</button></div></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="decimal" class="form-control" id="chiqimSumma"><div class="input-hint" id="chiqimSummaHint"></div></div><div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="chiqimIzoh"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('kassaChiqimModalOverlay')">Bekor</button><button class="btn btn-warning" onclick="confirmKassaChiqim()">📤 Chiqim</button></div></div></div>
+<div class="modal-overlay" id="kassaChiqimModalOverlay"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--danger);"><div class="mt-icon" style="background:#fef2f2;color:#ef4444;"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>Kassadan chiqim</div><div class="info-box"><div class="info-row"><span class="lbl">Balans</span><span class="val" id="chiqimBalans"></span></div></div><div class="form-group"><label>Valyuta</label><div class="curr-toggle" id="chiqimCurrToggle"><button type="button" class="active" data-curr="UZS" onclick="setChiqimCurr('UZS')">UZS</button><button type="button" data-curr="USD" onclick="setChiqimCurr('USD')">USD $</button></div></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="decimal" class="form-control" id="chiqimSumma"><div class="input-hint" id="chiqimSummaHint"></div></div><div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="chiqimIzoh"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('kassaChiqimModalOverlay')">Bekor</button><button class="btn btn-warning" onclick="confirmKassaChiqim()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg> Chiqim</button></div></div></div>
 
 <div class="modal-overlay" id="delModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#fef2f2;color:#ef4444;"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></div>O'chirishni tasdiqlash</div><p class="modal-desc" id="delText"></p><div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('delModal')">Yo'q</button><button class="btn btn-danger" onclick="confirmDelete()">Ha, o'chirish</button></div></div></div>
 
@@ -1017,9 +1174,9 @@ function getTaminotchiHolat(t) {
   var z = getTCAllTotals(t);
   var hasDebt = z.UZS.qoldiq > 0.01 || z.USD.qoldiq > 0.01;
   var hasCredit = z.UZS.qoldiq < -0.01 || z.USD.qoldiq < -0.01;
-  if (hasDebt) return { type: 'qarzli', text: '📉 QARZIMIZ: ' + tcCurrencyText(t,'qoldiq'), badge: 'qarzli' };
-  if (hasCredit) return { type: 'haqdor', text: '💎 SIZ HAQDORSIZ: ' + tcCurrencyText(t,'qoldiq'), badge: 'haqdor' };
-  return { type: 'tolangan', text: '✅ TO\'LANGAN', badge: 'tolangan' };
+  if (hasDebt) return { type: 'qarzli', text: '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 7 6 6 4-4 8 8m-6 0h6v-6"/></g></svg> QARZIMIZ: ' + tcCurrencyText(t,'qoldiq'), badge: 'qarzli' };
+  if (hasCredit) return { type: 'haqdor', text: '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m6 3-4 6 10 13L22 9l-4-6zM2 9h20M6 3l6 19 6-19"/></g></svg> SIZ HAQDORSIZ: ' + tcCurrencyText(t,'qoldiq'), badge: 'haqdor' };
+  return { type: 'tolangan', text: '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> TO\'LANGAN', badge: 'tolangan' };
 }
 
 function getMoyHolat(m) {
@@ -1089,7 +1246,7 @@ function setSyncStatus(status, text) {
 }
 function warnRLS() {
   if (rlsWarned) return; rlsWarned = true;
-  setTimeout(function() { showToast('⚠️ Supabase RLS yoqilgan!', 'warning'); }, 2000);
+  setTimeout(function() { showToast('️ Supabase RLS yoqilgan!', 'warning'); }, 2000);
 }
 
 /* ============================================
@@ -1215,8 +1372,8 @@ function togglePing() {
   pingEnabled = !pingEnabled;
   localStorage.setItem('pam_ping_enabled', pingEnabled ? 'true' : 'false');
   updatePingUI();
-  if (pingEnabled) { showToast('🔔 Ping yoqildi'); setTimeout(playPingSound, 400); }
-  else { showToast('🔕 Ping o\'chirildi'); }
+  if (pingEnabled) { showToast(' Ping yoqildi'); setTimeout(playPingSound, 400); }
+  else { showToast(' Ping o\'chirildi'); }
 }
 function updatePingUI() {
   var t1 = document.getElementById('pingToggle');
@@ -1227,7 +1384,7 @@ function updatePingUI() {
   if (l1) l1.textContent = 'Ping eslatma: ' + (pingEnabled ? 'Yoqilgan' : 'O\'chiq');
   if (l2) l2.textContent = 'Ping eslatma: ' + (pingEnabled ? 'Yoqilgan' : 'O\'chiq');
 }
-function testPing() { playPingLong(); showToast('🔔 Ping sinov'); }
+function testPing() { playPingLong(); showToast(' Ping sinov'); }
 
 /* ============================================
    SUPABASE CRUD
@@ -1389,6 +1546,70 @@ async function supabaseDeleteKassa(id) {
     return !res.error;
   } catch (e) { return false; }
 }
+
+/* Moy probeg tarixi: tarix izoh ustunida metadata sifatida saqlanadi,
+   shuning uchun Supabase jadvaliga yangi ustun qo'shish talab qilinmaydi. */
+var MOY_META_MARKER = '\n[[PAM_MOY_META:';
+function unpackMoyMeta(raw) {
+  raw = String(raw || '');
+  var at = raw.lastIndexOf(MOY_META_MARKER);
+  if (at < 0) return { izoh: raw, history: [] };
+  var tail = raw.slice(at + MOY_META_MARKER.length).replace(/\]\]$/, '');
+  try {
+    var meta = JSON.parse(decodeURIComponent(tail));
+    return { izoh: raw.slice(0, at), history: Array.isArray(meta.history) ? meta.history : [] };
+  } catch (e) { return { izoh: raw, history: [] }; }
+}
+function packMoyMeta(izoh, history) {
+  return String(izoh || '') + MOY_META_MARKER +
+    encodeURIComponent(JSON.stringify({ history: Array.isArray(history) ? history : [] })) + ']]';
+}
+function getMoyHistory(m) {
+  if (!m) return [];
+  if (!Array.isArray(m.history)) {
+    var meta = unpackMoyMeta(m.izoh);
+    m.izoh = meta.izoh;
+    m.history = meta.history;
+  }
+  if (!m.history.length && (Number(m.current_probeg) || Number(m.probeg))) {
+    m.history.push({
+      date: m.last_date || m.yaratilgan || '',
+      probeg: Number(m.current_probeg) || Number(m.probeg) || 0,
+      next_probeg: Number(m.next_probeg) || 0,
+      note: 'Avvalgi yozuv'
+    });
+  }
+  return m.history;
+}
+function moyHistoryHtml(m) {
+  var history = getMoyHistory(m).slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});
+  if (!history.length) return '<div class="empty-state"><h3>Tarix hozircha mavjud emas</h3><p>Yangi probeg kiritilgach shu yerda saqlanadi</p></div>';
+  return history.map(function(h){
+    return '<div class="moy-history-row"><span class="moy-history-dot"></span><div class="moy-history-content">' +
+      '<div class="moy-history-date">' + (h.date ? formatDate(h.date) : 'Sana ko‘rsatilmagan') + '</div>' +
+      '<div class="moy-history-km">' + formatProbeg(h.probeg) + ' km</div>' +
+      (h.next_probeg ? '<div class="moy-history-next">Keyingi almashtirish: ' + formatProbeg(h.next_probeg) + ' km</div>' : '') +
+      (h.note ? '<div class="moy-history-note">' + h.note + '</div>' : '') +
+      '</div></div>';
+  }).join('');
+}
+function openMoyHistory(id) {
+  var m = moyMijozlar.find(function(x){return x.id === id;});
+  if (!m) return;
+  var overlay = document.getElementById('moyHistoryModal');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'moyHistoryModal';
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = '<div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><span class="mt-icon">◷</span><span id="moyHistoryTitle">Probeg tarixi</span></div><div id="moyHistoryBody"></div><button class="btn btn-primary" type="button" onclick="closeModal(&quot;moyHistoryModal&quot;)">Yopish</button></div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',function(e){if(e.target===overlay) closeModal('moyHistoryModal');});
+  }
+  document.getElementById('moyHistoryTitle').textContent = m.ism + ' • ' + m.marka + ' (' + m.raqam + ')';
+  document.getElementById('moyHistoryBody').innerHTML = moyHistoryHtml(m);
+  openModal('moyHistoryModal');
+}
+
 async function supabaseGetMoy() {
   try {
     var res = await supabaseClient.from('moy_mijozlar').select('*').order('id', { ascending: false });
@@ -1403,7 +1624,7 @@ async function supabaseGetMoy() {
         next_probeg: Number(d.next_probeg) || 0,
         interval_km: Number(d.interval_km) || 10000,
         last_date: d.last_date, next_date: d.next_date,
-        izoh: d.izoh, yaratilgan: d.yaratilgan
+        izoh: unpackMoyMeta(d.izoh).izoh, history: unpackMoyMeta(d.izoh).history, yaratilgan: d.yaratilgan
       };
     });
   } catch (e) { return []; }
@@ -1419,7 +1640,7 @@ async function supabaseInsertMoy(m) {
       next_probeg: m.next_probeg || 0,
       interval_km: m.interval_km || 10000,
       last_date: m.last_date, next_date: m.next_date,
-      izoh: m.izoh
+      izoh: packMoyMeta(m.izoh, m.history || [])
     }]);
     return !res.error;
   } catch (e) { return false; }
@@ -1474,14 +1695,14 @@ function saveSmsTemplate() {
   if (!val) { showToast('Bo\'sh!', 'error'); return; }
   smsTemplate = val;
   localStorage.setItem('pam_sms_template', smsTemplate);
-  showToast('✅ Saqlandi!');
+  showToast(' Saqlandi!');
 }
 function saveMoySmsTemplate() {
   var val = document.getElementById('moySmsTemplate').value.trim();
   if (!val) { showToast('Bo\'sh!', 'error'); return; }
   moySmsTemplate = val;
   localStorage.setItem('pam_moy_sms_template', moySmsTemplate);
-  showToast('✅ Saqlandi!');
+  showToast(' Saqlandi!');
 }
 function fillSmsTemplate(q) {
   return smsTemplate
@@ -1577,7 +1798,7 @@ function renderDashboard() {
   if (moyKut > 0) alerts.push({ type: 'today', text: moyKut + ' ta mashina moy almashtirishga tayyor!' });
   if (alerts.length > 0) {
     alertBox.innerHTML = alerts.map(function(a) {
-      return '<div class="alert-banner ' + a.type + '"><div class="ab-icon">⚠️</div><div class="text">' + a.text + '</div></div>';
+      return '<div class="alert-banner ' + a.type + '"><div class="ab-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 10 18H2L12 3z"/><path d="M12 9v5m0 3h.01"/></g></svg>️</div><div class="text">' + a.text + '</div></div>';
     }).join('');
   } else { alertBox.innerHTML = ''; }
 
@@ -1659,7 +1880,7 @@ function renderQarzdorlar() {
 
   if (filtered.length === 0) {
     var emptyMsg = currentFilter === 'paid' ? 'Hali to\'langan qarzlar yo\'q' : currentFilter === 'active' ? 'Faol qarzlar yo\'q' : 'Topilmadi';
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">📭</div><h3>' + emptyMsg + '</h3></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M4 4h16l2 12h-6l-2 3h-4l-2-3H2zM2 16h6m8 0h6"/></g></svg></div><h3>' + emptyMsg + '</h3></div>';
     return;
   }
 
@@ -1675,37 +1896,37 @@ function renderQarzdorlar() {
       '<div class="q-header">' +
         '<div style="flex:1;min-width:0;">' +
           '<div class="q-name">' + q.ismi + ' ' + q.familyasi + '</div>' +
-          '<div class="q-phone">📞 <a href="tel:' + q.telRaqami + '">' + q.telRaqami + '</a></div>' +
+          '<div class="q-phone"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg> <a href="tel:' + q.telRaqami + '">' + q.telRaqami + '</a></div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">' +
           '<div class="q-badge ' + holat.badge + '">' + holat.text + '</div>' +
           (nasyaCount > 1 ? '<div class="q-badge purple">' + nasyaCount + ' nasiya</div>' : '') +
         '</div>' +
       '</div>' +
-      '<div class="q-info">📍 ' + q.yashashJoyi + '</div>' +
-      '<div class="q-info">📦 <b>' + q.maxsulot + '</b></div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2"/></g></svg> ' + q.yashashJoyi + '</div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg> <b>' + q.maxsulot + '</b></div>' +
       '<div class="progress-bar"><div class="progress-fill' + (holat.type === 'overdue' ? ' danger' : holat.type === 'today' ? ' warning' : '') + '" style="width:' + percent + '%"></div></div>' +
       '<div class="q-money">' +
         '<div><div class="m-label">Jami</div><div class="m-value">' + formatSumma(q.summa) + '</div></div>' +
         '<div><div class="m-label">To\'landi</div><div class="m-value green">' + formatSumma(tolangan) + '</div></div>' +
         '<div><div class="m-label">Qoldiq</div><div class="m-value ' + (isPaid ? 'green' : 'red') + '">' + formatSumma(q.qoldiq) + '</div></div>' +
       '</div>' +
-      '<div class="q-info" style="margin-top:8px;">📅 Muddat: <b style="color:var(--text);">' + formatDate(q.muddat) + '</b></div>' +
+      '<div class="q-info" style="margin-top:8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> Muddat: <b style="color:var(--text);">' + formatDate(q.muddat) + '</b></div>' +
       '<div class="q-actions with-renewal">' +
-        '<button class="qa-btn call" onclick="callClient(\'' + q.telRaqami + '\')">📞</button>' +
-        '<button class="qa-btn sms" onclick="openSmsModal(' + q.id + ')">💬 SMS</button>' +
+        '<button class="qa-btn call" onclick="callClient(\'' + q.telRaqami + '\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg></button>' +
+        '<button class="qa-btn sms" onclick="openSmsModal(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4A8.5 8.5 0 1 1 21 11.5z"/></g></svg> SMS</button>' +
         (isPaid
-          ? '<button class="qa-btn renew" onclick="startRenewal(' + q.id + ')">🔄 Qayta</button>'
-          : '<button class="qa-btn pay" onclick="openTolovModal(' + q.id + ')">💰 To\'lash</button>'
+          ? '<button class="qa-btn renew" onclick="startRenewal(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/></g></svg> Qayta</button>'
+          : '<button class="qa-btn pay" onclick="openTolovModal(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h.01"/></g></svg> To\'lash</button>'
         ) +
         (isPaid
           ? (nasyaCount > 1
-              ? '<button class="qa-btn" style="background:#ede9fe;color:#6d28d9;border:1px solid #d8b4fe;" onclick="showHistory(\'' + q.telRaqami + '\',\'' + q.ismi + '\',\'' + q.familyasi + '\')">📋</button>'
+              ? '<button class="qa-btn" style="background:#ede9fe;color:#6d28d9;border:1px solid #d8b4fe;" onclick="showHistory(\'' + q.telRaqami + '\',\'' + q.ismi + '\',\'' + q.familyasi + '\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 9h8M8 13h8M8 17h5"/></g></svg></button>'
               : '')
-          : '<button class="qa-btn addmore" onclick="openAddDebtModal(' + q.id + ')">➕ Qarz</button>'
+          : '<button class="qa-btn addmore" onclick="openAddDebtModal(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Qarz</button>'
         ) +
-        '<button class="qa-btn edit" title="Telefonni o\'zgartirish" onclick="openEditQarzdorPhone(' + q.id + ')">✏️</button>' +
-        '<button class="qa-btn del" onclick="openDeleteModal(' + q.id + ', \'qarzdor\')">🗑</button>' +
+        '<button class="qa-btn edit" title="Telefonni o\'zgartirish" onclick="openEditQarzdorPhone(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m4 16-.8 4.8L8 20l12-12-4-4L4 16zM14.5 5.5l4 4"/></g></svg>️</button>' +
+        '<button class="qa-btn del" onclick="openDeleteModal(' + q.id + ', \'qarzdor\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -1772,7 +1993,7 @@ function renderMoy() {
 
   if (filtered.length === 0) {
     var msg = currentMoyTab === 'kutayotgan' ? 'Yaqin kunlarda almashtirish yo\'q' : 'Moy mijozlari yo\'q';
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">🛢</div><h3>' + msg + '</h3></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg></div><h3>' + msg + '</h3></div>';
     return;
   }
 
@@ -1797,25 +2018,26 @@ function renderMoy() {
       '<div class="q-header">' +
         '<div style="flex:1;min-width:0;">' +
           '<div class="q-name">' + m.ism + '</div>' +
-          '<div class="q-phone">📞 <a href="tel:' + m.tel + '">' + m.tel + '</a></div>' +
+          '<div class="q-phone"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg> <a href="tel:' + m.tel + '">' + m.tel + '</a></div>' +
         '</div>' +
         '<div class="q-badge ' + holat.badge + '">' + holat.text + '</div>' +
       '</div>' +
-      (m.manzil ? '<div class="q-info">📍 <b>' + m.manzil + '</b></div>' : '') +
-      '<div class="q-info">🚗 <b>' + m.marka + '</b> • ' + m.raqam + '</div>' +
-      '<div class="q-info">🛢 Moy quyilgan probeg: <b style="color:var(--text);">' + formatProbeg(currentProbeg) + '</b></div>' +
-      '<div class="q-info">🔔 Keyingi almashtirish: <b style="color:' + color + ';">' + formatProbeg(nextProbeg) + '</b></div>' +
-      '<div class="q-info">📊 Qolgan: <b style="color:' + color + ';">' + qolganKmText + '</b></div>' +
-      '<div class="q-info">📅 Moy quyilgan: <b style="color:var(--text);">' + formatDate(m.last_date) + '</b></div>' +
-      (sanaKun !== null ? '<div class="q-info">📅 Keyingi sana: <b style="color:' + color + ';">' + formatDate(m.next_date) + '</b> • ' + sanaText + '</div>' : '') +
-      (m.izoh ? '<div class="q-info">📝 ' + m.izoh + '</div>' : '') +
+      (m.manzil ? '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2"/></g></svg> <b>' + m.manzil + '</b></div>' : '') +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m5 11 2-5h10l2 5M3 11h18l-1 8h-2v-2H6v2H4z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></g></svg> <b>' + m.marka + '</b> • ' + m.raqam + '</div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> Moy quyilgan probeg: <b style="color:var(--text);">' + formatProbeg(currentProbeg) + '</b></div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></g></svg> Keyingi almashtirish: <b style="color:' + color + ';">' + formatProbeg(nextProbeg) + '</b></div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></g></svg> Qolgan: <b style="color:' + color + ';">' + qolganKmText + '</b></div>' +
+      '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> Moy quyilgan: <b style="color:var(--text);">' + formatDate(m.last_date) + '</b></div>' +
+      (sanaKun !== null ? '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> Keyingi sana: <b style="color:' + color + ';">' + formatDate(m.next_date) + '</b> • ' + sanaText + '</div>' : '') +
+      (m.izoh ? '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8m-8 4h8"/></g></svg> ' + m.izoh + '</div>' : '') +
       '<div class="q-actions with-renewal">' +
-        '<button class="qa-btn call" onclick="callClient(\'' + m.tel + '\')">📞</button>' +
-        '<button class="qa-btn sms" onclick="openMoySmsModal(' + m.id + ')">💬 SMS</button>' +
-        '<button class="qa-btn pay" onclick="renewMoy(' + m.id + ')">🔄 Yangi</button>' +
-        '<button class="qa-btn edit" onclick="editMoy(' + m.id + ')">✏️</button>' +
-        '<button class="qa-btn del" onclick="openDeleteModal(' + m.id + ', \'moy\')">🗑</button>' +
+        '<button class="qa-btn call" onclick="callClient(\'' + m.tel + '\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg></button>' +
+        '<button class="qa-btn sms" onclick="openMoySmsModal(' + m.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4A8.5 8.5 0 1 1 21 11.5z"/></g></svg> SMS</button>' +
+        '<button class="qa-btn pay" onclick="renewMoy(' + m.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/></g></svg> Yangi</button>' +
+        '<button class="qa-btn edit" onclick="editMoy(' + m.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m4 16-.8 4.8L8 20l12-12-4-4L4 16zM14.5 5.5l4 4"/></g></svg>️</button>' +
+        '<button class="qa-btn del" onclick="openDeleteModal(' + m.id + ', \'moy\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button>' +
       '</div>' +
+      '<button class="moy-history-btn" onclick="openMoyHistory(' + m.id + ')">◷ PROBEG TARIXI (' + getMoyHistory(m).length + ')</button>' +
     '</div>';
   }).join('');
 }
@@ -1855,11 +2077,12 @@ async function addMoyClient() {
     var updData = {
       ism: ism, tel: tel, manzil: manzil, marka: marka, raqam: raqam,
       probeg: probeg, current_probeg: probeg, next_probeg: next_probeg,
-      interval_km: interval_km, last_date: kun, next_date: next_date, izoh: izoh
+      interval_km: interval_km, last_date: kun, next_date: next_date,
+      izoh: packMoyMeta(izoh, (moyMijozlar.find(function(x){return x.id === moyEditId;}) || {}).history || [])
     };
     var ok = await supabaseUpdateMoy(moyEditId, updData);
     btn.disabled = false;
-    btn.textContent = '🛢 Mijozni qo\'shish';
+    btn.textContent = ' Mijozni qo\'shish';
     if (!ok) { showToast('Xatolik!', 'error'); return; }
     var m = moyMijozlar.find(function(x) { return x.id === moyEditId; });
     if (m) {
@@ -1868,20 +2091,21 @@ async function addMoyClient() {
       m.interval_km = interval_km; m.last_date = kun; m.next_date = next_date; m.izoh = izoh;
     }
     cancelMoyEdit();
-    showToast('✅ Yangilandi!');
+    showToast(' Yangilandi!');
   } else {
     var yangi = {
       id: Date.now(), ism: ism, tel: tel, manzil: manzil, marka: marka, raqam: raqam,
       probeg: probeg, current_probeg: probeg, next_probeg: next_probeg,
-      interval_km: interval_km, last_date: kun, next_date: next_date, izoh: izoh
+      interval_km: interval_km, last_date: kun, next_date: next_date, izoh: izoh,
+      history: [{ date: kun, probeg: probeg, next_probeg: next_probeg, note: 'Boshlang‘ich moy almashtirish' }]
     };
     var ok2 = await supabaseInsertMoy(yangi);
     btn.disabled = false;
-    btn.textContent = '🛢 Mijozni qo\'shish';
+    btn.textContent = ' Mijozni qo\'shish';
     if (!ok2) { showToast('Xatolik!', 'error'); return; }
     moyMijozlar.unshift(yangi);
     clearMoyForm();
-    showToast('✅ Mijoz qo\'shildi!');
+    showToast(' Mijoz qo\'shildi!');
   }
   renderMoy(); renderDashboard();
 }
@@ -1918,17 +2142,17 @@ function editMoy(id) {
   document.getElementById('moyNextDate').value = m.next_date || '';
   document.getElementById('moyIzoh').value = m.izoh || '';
   document.getElementById('moyFormTitle').innerHTML = '<span class="st-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></span> Moy mijozini tahrirlash';
-  document.getElementById('moySaveBtn').textContent = '💾 Yangilash';
+  document.getElementById('moySaveBtn').textContent = ' Yangilash';
   document.getElementById('moyCancelEditBtn').style.display = 'flex';
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast('✏️ Tahrirlash rejimi', 'info');
+  showToast('️ Tahrirlash rejimi', 'info');
 }
 
 function cancelMoyEdit() {
   moyEditId = null;
   clearMoyForm();
   document.getElementById('moyFormTitle').innerHTML = '<span class="st-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6"/></svg></span> Yangi moy mijozi';
-  document.getElementById('moySaveBtn').textContent = '🛢 Mijozni qo\'shish';
+  document.getElementById('moySaveBtn').textContent = ' Mijozni qo\'shish';
   document.getElementById('moyCancelEditBtn').style.display = 'none';
 }
 
@@ -1936,47 +2160,65 @@ async function renewMoy(id) {
   var m = moyMijozlar.find(function(x) { return x.id === id; });
   if (!m) return;
 
-  var yangiProbegStr = prompt(m.ism + '\n\nHozirgi probeg: ' + formatProbeg(m.current_probeg || m.probeg || 0) + '\n\nYangi probeg kiriting (km):', '');
+  var oldProbeg = Number(m.current_probeg) || Number(m.probeg) || 0;
+  var yangiProbegStr = prompt(m.ism + '\n\nOxirgi probeg: ' + formatProbeg(oldProbeg) + ' km\n\nYangi probegni kiriting (km):', '');
   if (yangiProbegStr === null) return;
   var yangiProbeg = Number(yangiProbegStr.replace(/[^\d]/g, ''));
-  if (!yangiProbeg || yangiProbeg <= (m.current_probeg || m.probeg || 0)) {
-    showToast('Yangi probeg kattaroq bo\'lishi kerak!', 'error');
+  if (!yangiProbeg || yangiProbeg <= oldProbeg) {
+    showToast('Yangi probeg avvalgisidan katta bo‘lishi kerak!', 'error');
     return;
   }
 
-  var oldInterval = m.interval_km || 10000;
+  var oldInterval = Number(m.interval_km) || 10000;
   var defaultNext = yangiProbeg + oldInterval;
   var nextProbegStr = prompt('Keyingi almashtirish probegini kiriting (km):\n\nMasalan: ' + defaultNext, String(defaultNext));
   if (nextProbegStr === null) return;
   var yangiNextProbeg = Number(nextProbegStr.replace(/[^\d]/g, ''));
   if (!yangiNextProbeg || yangiNextProbeg <= yangiProbeg) {
-    showToast('Keyingi probeg kattaroq bo\'lishi kerak!', 'error');
+    showToast('Keyingi probeg yangi probegdan katta bo‘lishi kerak!', 'error');
     return;
   }
 
   var defaultDate = new Date();
   defaultDate.setMonth(defaultDate.getMonth() + 3);
-  var nextDateStr = prompt('Keyingi almashtirish sanasini kiriting (YYYY-MM-DD):\n\nMasalan: ' + defaultDate.toISOString().slice(0, 10), defaultDate.toISOString().slice(0, 10));
+  var nextDateStr = prompt('Keyingi almashtirish sanasi (YYYY-MM-DD):', defaultDate.toISOString().slice(0, 10));
   if (nextDateStr === null) return;
-  if (!nextDateStr || !nextDateStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
-    showToast('Sana noto\'g\'ri formatda!', 'error');
+  if (!nextDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(nextDateStr)) {
+    showToast('Sana noto‘g‘ri formatda!', 'error');
     return;
   }
 
   var bugun = new Date().toISOString().slice(0, 10);
   var yangiInterval = yangiNextProbeg - yangiProbeg;
+  var history = getMoyHistory(m).slice();
+  history.push({
+    date: bugun,
+    probeg: yangiProbeg,
+    previous_probeg: oldProbeg,
+    next_probeg: yangiNextProbeg,
+    note: 'Yangi moy almashtirish'
+  });
 
   var ok = await supabaseUpdateMoy(id, {
     probeg: yangiProbeg, current_probeg: yangiProbeg, next_probeg: yangiNextProbeg,
-    interval_km: yangiInterval, last_date: bugun, next_date: nextDateStr
+    interval_km: yangiInterval, last_date: bugun, next_date: nextDateStr,
+    izoh: packMoyMeta(m.izoh, history)
   });
-  if (!ok) { showToast('Xatolik!', 'error'); return; }
+  if (!ok) { showToast('Saqlashda xatolik! Tarix o‘zgartirilmadi.', 'error'); return; }
 
-  m.probeg = yangiProbeg; m.current_probeg = yangiProbeg; m.next_probeg = yangiNextProbeg;
-  m.interval_km = yangiInterval; m.last_date = bugun; m.next_date = nextDateStr;
+  /* Joriy probeg yangisiga almashtiriladi; eskisiga qo‘shilmaydi.
+     Eski yozuv alohida tarix elementi sifatida saqlanadi. */
+  m.probeg = yangiProbeg;
+  m.current_probeg = yangiProbeg;
+  m.next_probeg = yangiNextProbeg;
+  m.interval_km = yangiInterval;
+  m.last_date = bugun;
+  m.next_date = nextDateStr;
+  m.history = history;
 
-  renderMoy(); renderDashboard();
-  showToast('✅ Yangilandi! Keyingi: ' + formatProbeg(yangiNextProbeg) + ' / ' + formatDate(nextDateStr), 'purple');
+  renderMoy();
+  renderDashboard();
+  showToast(' Yangi probeg alohida saqlandi. Tarixda ' + history.length + ' ta yozuv bor.', 'purple');
 }
 
 function openMoySmsModal(id) {
@@ -1993,7 +2235,7 @@ function sendMoySms() {
   var tel = m.tel.replace(/\s+/g, '').replace(/[^\d+]/g, '');
   window.location.href = 'sms:' + tel + '?body=' + encodeURIComponent(text);
   closeModal('moySmsModal');
-  showToast('📲 SMS ochilmoqda...');
+  showToast(' SMS ochilmoqda...');
 }
 
 /* ============================================
@@ -2014,14 +2256,14 @@ function renderTolovList() {
   filtered.sort(function(a, b) { return priority[getHolat(a).type] - priority[getHolat(b).type]; });
 
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">✅</div><h3>Qarz yo\'q</h3><p>Barcha qarzlar to\'langan!</p></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg></div><h3>Qarz yo\'q</h3><p>Barcha qarzlar to\'langan!</p></div>';
     return;
   }
   list.innerHTML = filtered.map(function(q, i) {
     return '<div class="tolov-item" style="animation-delay:' + (i * 0.03) + 's">' +
       '<div class="avatar">' + initials(q.ismi, q.familyasi) + '</div>' +
       '<div class="info"><h4>' + q.ismi + ' ' + q.familyasi + '</h4><p>Qoldiq: <b>' + formatSumma(q.qoldiq) + '</b></p><p>Muddat: ' + formatDate(q.muddat) + '</p></div>' +
-      '<button class="pay-btn" onclick="openTolovModal(' + q.id + ')">💰 To\'lash</button></div>';
+      '<button class="pay-btn" onclick="openTolovModal(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h.01"/></g></svg> To\'lash</button></div>';
   }).join('');
 }
 document.getElementById('tolovSearch').addEventListener('input', renderTolovList);
@@ -2054,17 +2296,17 @@ function renderKassa() {
   var list = document.getElementById('kassaList');
   if (!list) return;
   if (kassaTarix.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">💼</div><h3>Kassa bo\'sh</h3></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/></g></svg></div><h3>Kassa bo\'sh</h3></div>';
     return;
   }
   var sorted = kassaTarix.slice().sort(function(a, b) { return b.id - a.id; });
   list.innerHTML = sorted.slice(0, 100).map(function(k, i) {
     return '<div class="kassa-item ' + k.tur + '" style="animation-delay:' + (i * 0.02) + 's">' +
-      '<div class="k-icon">' + (k.tur === 'kirim' ? '📥' : '📤') + '</div>' +
+      '<div class="k-icon">' + (k.tur === 'kirim' ? '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></g></svg>' : '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg>') + '</div>' +
       '<div class="k-info"><h4>' + (k.tur === 'kirim' ? 'Kirim' : 'Chiqim') + ' ' + (k.valyuta === 'USD' ? '(USD)' : '') + '</h4>' +
       '<p>' + (k.izoh || 'Izohsiz') + ' • ' + formatDate(k.sana || k.yaratilgan) + '</p></div>' +
       '<div class="k-summa">' + (k.tur === 'kirim' ? '+' : '-') + formatSummaShort(k.summa, k.valyuta) + '</div>' +
-      '<button class="qa-btn del" onclick="openDeleteModal(' + k.id + ', \'kassa\')" style="padding:8px;margin-left:8px;">🗑</button></div>';
+      '<button class="qa-btn del" onclick="openDeleteModal(' + k.id + ', \'kassa\')" style="padding:8px;margin-left:8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button></div>';
   }).join('');
 }
 async function kassaKirim() {
@@ -2078,7 +2320,7 @@ async function kassaKirim() {
   document.getElementById('kassaSumma').value = '';
   document.getElementById('kassaIzoh').value = '';
   document.getElementById('kassaSummaHint').innerHTML = '';
-  showToast('✅ ' + formatSumma(summa, selectedKassaCurr) + ' kiritildi!');
+  showToast(' ' + formatSumma(summa, selectedKassaCurr) + ' kiritildi!');
   renderKassa(); renderDashboard();
 }
 function kassaChiqimModal() {
@@ -2102,7 +2344,7 @@ async function confirmKassaChiqim() {
   if (!ok) { showToast('Xatolik!', 'error'); return; }
   kassaTarix.push(yangi);
   closeModal('kassaChiqimModalOverlay');
-  showToast('✅ ' + formatSumma(summa, selectedChiqimCurr) + ' chiqarildi!');
+  showToast(' ' + formatSumma(summa, selectedChiqimCurr) + ' chiqarildi!');
   renderKassa(); renderDashboard();
 }
 
@@ -2189,7 +2431,7 @@ function renderTaminotchilar() {
 
   if (activeList.length === 0) {
     var msg2 = currentTCTab === 'tolangan' ? 'Yopilgan ta\'minotchi yo\'q (tengma-teng to\'langanlar)' : 'Qarzli yoki haqdor ta\'minotchilar yo\'q';
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">📦</div><h3>' + msg2 + '</h3></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg></div><h3>' + msg2 + '</h3></div>';
     return;
   }
 
@@ -2202,14 +2444,14 @@ function renderTaminotchilar() {
     var percent = t.jami_summa > 0 ? Math.min(100, (t.berildi / t.jami_summa) * 100) : 0;
     var cardClass = isQarzli ? 'qarzli' : (isHaqdor ? 'haqdor' : 'tolangan');
 
-    var payLabel = isTolangan ? '✅ Yopilgan' : (isHaqdor ? '💵 Haqdor' : '💸 To\'lash');
+    var payLabel = isTolangan ? '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Yopilgan' : (isHaqdor ? '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></g></svg> Haqdor' : '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="8" cy="8" r="5"/><path d="M13 5a5 5 0 1 1-1 9M8 6v4m-2-2h4M16 15v4m-2-2h4"/></g></svg> To\'lash');
 
     return '<div class="taminotchi-card ' + cardClass + '" style="animation-delay:' + (i * 0.03) + 's">' +
       '<div class="tc-header">' +
         '<div style="flex:1;min-width:0;">' +
           '<div class="tc-name">' + t.kim + '</div>' +
-          (t.tel_raqami ? '<div class="tc-phone">📞 <a href="tel:' + t.tel_raqami + '">' + t.tel_raqami + '</a></div>' : '') +
-          '<div class="tc-nima">📦 ' + t.nima_uchun + '</div>' +
+          (t.tel_raqami ? '<div class="tc-phone"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg> <a href="tel:' + t.tel_raqami + '">' + t.tel_raqami + '</a></div>' : '') +
+          '<div class="tc-nima"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg> ' + t.nima_uchun + '</div>' +
         '</div>' +
         '<div class="tc-badge ' + cardClass + '">' + holat.text + '</div>' +
       '</div>' +
@@ -2221,10 +2463,10 @@ function renderTaminotchilar() {
       '</div><div class="tc-currency-lines">So\'m qoldiq: ' + formatSumma(getTCBalance(t,'UZS').qoldiq,'UZS') + ' | Dollar qoldiq: ' + formatSumma(getTCBalance(t,'USD').qoldiq,'USD') + '</div>' +
       '<div class="tc-actions">' +
         '<button class="tc-btn pay" style="' + (isTolangan ? 'opacity:0.6;' : (isHaqdor ? 'background:linear-gradient(135deg,#14b8a6,#0d9488);' : '')) + '" ' + (isTolangan ? 'disabled' : '') + ' onclick="openTaminotchiPulModal(' + t.id + ')">' + payLabel + '</button>' +
-        '<button class="tc-btn addmore" onclick="openAddTaminotchiQarzModal(' + t.id + ')">➕ Tovar</button>' +
-        '<button class="tc-btn edit" onclick="openEditTaminotchiModal(' + t.id + ')">✏️</button>' +
-        '<button class="tc-btn detail" onclick="showTaminotchiTarix(' + t.id + ')">📋</button>' +
-        '<button class="tc-btn del" onclick="openDeleteModal(' + t.id + ', \'tashqi\')">🗑</button>' +
+        '<button class="tc-btn addmore" onclick="openAddTaminotchiQarzModal(' + t.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Tovar</button>' +
+        '<button class="tc-btn edit" onclick="openEditTaminotchiModal(' + t.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m4 16-.8 4.8L8 20l12-12-4-4L4 16zM14.5 5.5l4 4"/></g></svg>️</button>' +
+        '<button class="tc-btn detail" onclick="showTaminotchiTarix(' + t.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 9h8M8 13h8M8 17h5"/></g></svg></button>' +
+        '<button class="tc-btn del" onclick="openDeleteModal(' + t.id + ', \'tashqi\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -2268,7 +2510,7 @@ async function addTashqi() {
   document.getElementById('tashqiIzoh').value = '';
   document.getElementById('tashqiJamiHint').innerHTML = '';
   document.getElementById('tashqiBerildiHint').innerHTML = '';
-  showToast('✅ Ta\'minotchi qo\'shildi!');
+  showToast(' Ta\'minotchi qo\'shildi!');
   renderTaminotchilar(); renderKassa(); renderDashboard();
 }
 
@@ -2362,7 +2604,7 @@ async function confirmAddTCQarz() {
   }).eq('id', t.id);
   
   btn.disabled = false;
-  btn.textContent = '➕ Qo\'shish';
+  btn.textContent = ' Qo\'shish';
   
   if (res.error) { showToast('Xatolik! Qarz saqlanmadi.', 'error'); return; }
   
@@ -2390,11 +2632,11 @@ async function confirmAddTCQarz() {
   // ⭐ AVTOMATIK XABAR — qarz yoki haqdorlik
   var newBal = getTCBalance(t, curr);
   if (newBal.qoldiq > 0.01) {
-    showToast('📉 QARZIMIZ: ' + formatSumma(newBal.qoldiq, curr), 'orange');
+    showToast(' QARZIMIZ: ' + formatSumma(newBal.qoldiq, curr), 'orange');
   } else if (newBal.qoldiq < -0.01) {
-    showToast('💎 SIZ HAQDORSIZ: ' + formatSumma(Math.abs(newBal.qoldiq), curr), 'teal');
+    showToast(' SIZ HAQDORSIZ: ' + formatSumma(Math.abs(newBal.qoldiq), curr), 'teal');
   } else {
-    showToast('✅ Hisob tenglashdi!', 'success');
+    showToast(' Hisob tenglashdi!', 'success');
   }
   
   renderTaminotchilar();
@@ -2428,12 +2670,12 @@ async function confirmEditTaminotchi() {
   btn.disabled = true; btn.textContent = 'Saqlanmoqda...';
   var packedEdit=writeTCMeta(izoh,ensureTCLedger(t));
   var ok = await supabaseEditTaminotchi(t.id, kim, tel, nima, packedEdit);
-  btn.disabled = false; btn.textContent = '💾 Saqlash';
+  btn.disabled = false; btn.textContent = ' Saqlash';
   if (!ok) { showToast('Xatolik!', 'error'); return; }
 
   t.kim = kim; t.tel_raqami = tel; t.nima_uchun = nima; t.izoh = izoh;
   closeModal('editTaminotchiModal');
-  showToast('✅ Yangilandi!', 'purple');
+  showToast(' Yangilandi!', 'purple');
   renderTaminotchilar(); renderDashboard();
 }
 
@@ -2452,7 +2694,7 @@ function setTolovTur(tur) {
   });
   document.getElementById('tolovFullBox').style.display = tur === 'full' ? 'block' : 'none';
   document.getElementById('tolovPartialBox').style.display = tur === 'partial' ? 'block' : 'none';
-  document.getElementById('taminotchiPulBtn').textContent = tur === 'full' ? '✅ To\'liq to\'lash' : '💸 Qisman to\'lash';
+  document.getElementById('taminotchiPulBtn').textContent = tur === 'full' ? ' To\'liq to\'lash' : ' Qisman to\'lash';
 }
 
 function setTolovPayCurr(c) {
@@ -2517,10 +2759,10 @@ function recalcTaminotchiPul() {
       qoldiqText = 'Qarz: ' + formatSumma(yangiQoldiq, t.valyuta);
       qoldiqColor = 'var(--danger)';
     } else if (yangiQoldiq < -0.01) {
-      qoldiqText = '💎 Siz haqdorsiz: ' + formatSumma(Math.abs(yangiQoldiq), t.valyuta);
+      qoldiqText = '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m6 3-4 6 10 13L22 9l-4-6zM2 9h20M6 3l6 19 6-19"/></g></svg> Siz haqdorsiz: ' + formatSumma(Math.abs(yangiQoldiq), t.valyuta);
       qoldiqColor = 'var(--teal)';
     } else {
-      qoldiqText = '✅ Qarz to\'liq yopiladi';
+      qoldiqText = '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Qarz to\'liq yopiladi';
       qoldiqColor = 'var(--success)';
     }
 
@@ -2557,7 +2799,7 @@ async function confirmTaminotchiPul() {
     if (sum > bal.qoldiq + 0.01) {
       var ortiqcha = sum - bal.qoldiq;
       var tasdiq = confirm(
-        '⚠️ DIQQAT: Ortiqcha to\'lov!\n\n' +
+        '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 10 18H2L12 3z"/><path d="M12 9v5m0 3h.01"/></g></svg>️ DIQQAT: Ortiqcha to\'lov!\n\n' +
         'Qarz: ' + formatSumma(bal.qoldiq, curr) + '\n' +
         'To\'lov: ' + formatSumma(sum, curr) + '\n' +
         'Ortiqcha: ' + formatSumma(ortiqcha, curr) + '\n\n' +
@@ -2587,7 +2829,7 @@ async function confirmTaminotchiPul() {
   }).eq('id', t.id);
   
   btn.disabled = false;
-  btn.textContent = selectedTolovTur === 'full' ? '✅ To\'liq to\'lash' : '💸 Qisman to\'lash';
+  btn.textContent = selectedTolovTur === 'full' ? ' To\'liq to\'lash' : ' Qisman to\'lash';
   
   if (res.error) {
     showToast('Xatolik!', 'error');
@@ -2613,14 +2855,14 @@ async function confirmTaminotchiPul() {
   
   if (t.qoldiq < -0.01) {
     showToast(
-      '💎 ' + formatSumma(sum, curr) + ' to\'landi. ' +
+      '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m6 3-4 6 10 13L22 9l-4-6zM2 9h20M6 3l6 19 6-19"/></g></svg> ' + formatSumma(sum, curr) + ' to\'landi. ' +
       'Siz ' + formatSumma(Math.abs(t.qoldiq), primary) + ' HAQDORSIZ!',
       'teal'
     );
   } else if (t.qoldiq > 0.01) {
-    showToast('✅ ' + formatSumma(sum, curr) + ' to\'landi. Qoldiq: ' + tcCurrencyText(t, 'qoldiq'));
+    showToast(' ' + formatSumma(sum, curr) + ' to\'landi. Qoldiq: ' + tcCurrencyText(t, 'qoldiq'));
   } else {
-    showToast('🎉 Qarz to\'liq yopildi! (Yopilgan tabga o\'tdi)');
+    showToast(' Qarz to\'liq yopildi! (Yopilgan tabga o\'tdi)');
   }
   
   renderTaminotchilar();
@@ -2641,7 +2883,7 @@ function showTaminotchiTarix(id) {
   history.forEach(function(h){
     html+='<div class="tc-history-item"><div style="display:flex;justify-content:space-between;gap:8px;"><b style="font-size:12px;">'+(h.product||'Tovar')+'</b><span class="q-badge warning">'+(h.currency==='USD'?'USD $':'UZS so\'m')+'</span></div>'+
       '<div style="font-size:14px;font-weight:900;color:var(--danger);margin-top:5px;">+'+formatSumma(h.amount,h.currency)+'</div>'+
-      '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">📅 '+formatDate(h.date)+'</div>'+
+      '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> '+formatDate(h.date)+'</div>'+
       (h.paid?'<div style="font-size:10px;color:var(--success);margin-top:3px;">Berildi: '+formatSumma(h.paid,h.currency)+'</div>':'')+
       (h.note?'<div style="font-size:10px;color:var(--text-muted);margin-top:3px;">'+h.note+'</div>':'')+'</div>';
   });
@@ -2667,16 +2909,16 @@ function renderIchki() {
   var el = document.getElementById('statIchki');
   if (el) el.textContent = formatSumma(jami);
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="em-icon">🏢</div><h3>Ichki rasxodlar yo\'q</h3></div>';
+    list.innerHTML = '<div class="empty-state"><div class="em-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/></g></svg></div><h3>Ichki rasxodlar yo\'q</h3></div>';
     return;
   }
   list.innerHTML = filtered.map(function(r, i) {
     return '<div class="ichki-item" style="animation-delay:' + (i * 0.03) + 's">' +
-      '<div class="i-icon">🏢</div>' +
+      '<div class="i-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/></g></svg></div>' +
       '<div class="i-info"><h4>' + r.nomi + '</h4>' +
       '<p>' + (r.izoh || 'Izohsiz') + ' • ' + formatDate(r.sana || r.yaratilgan) + '</p></div>' +
       '<div class="i-summa">' + formatSumma(r.summa) + '</div>' +
-      '<button class="i-del" onclick="openDeleteModal(' + r.id + ', \'ichki\')">🗑</button></div>';
+      '<button class="i-del" onclick="openDeleteModal(' + r.id + ', \'ichki\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button></div>';
   }).join('');
 }
 document.getElementById('ichkiSearch').addEventListener('input', renderIchki);
@@ -2698,7 +2940,7 @@ async function addIchki() {
   document.getElementById('ichkiSumma').value = '';
   document.getElementById('ichkiIzoh').value = '';
   document.getElementById('ichkiSummaHint').innerHTML = '';
-  showToast('✅ Ichki rasxod qo\'shildi!');
+  showToast(' Ichki rasxod qo\'shildi!');
   renderIchki(); renderKassa(); renderDashboard();
 }
 
@@ -2736,18 +2978,18 @@ document.getElementById('qarzdorForm').addEventListener('submit', async function
   var ok = await supabaseInsert(yangi);
   btn.disabled = false;
   if (!ok) {
-    btn.innerHTML = isRenewal ? '🔄 Qayta nasiyani saqlash' : '💾 Saqlash';
+    btn.innerHTML = isRenewal ? '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/></g></svg> Qayta nasiyani saqlash' : '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash';
     showToast('Xatolik!', 'error'); return;
   }
   qarzdorlar.unshift(yangi);
   if (isRenewal) {
-    showToast('🎉 Qayta nasiya saqlandi!', 'purple');
+    showToast(' Qayta nasiya saqlandi!', 'purple');
     cancelRenew();
     setTimeout(function() { goToPage('qarzdorlar'); }, 700);
   } else {
     this.reset();
     document.getElementById('summaHint').innerHTML = '';
-    showToast('✅ Qarzdor qo\'shildi!');
+    showToast(' Qarzdor qo\'shildi!');
     setTimeout(function() { goToPage('qarzdorlar'); }, 500);
   }
 });
@@ -2801,7 +3043,7 @@ async function saveQarzdorPhone() {
   btn.textContent = 'Saqlanmoqda...';
   var ok = await supabaseUpdateQarzdorPhone(q.id, newPhone);
   btn.disabled = false;
-  btn.textContent = '💾 Saqlash';
+  btn.textContent = ' Saqlash';
   if (!ok) {
     showToast('Xatolik! Telefon raqami saqlanmadi.', 'error');
     return;
@@ -2830,7 +3072,7 @@ function sendSms() {
   var tel = q.telRaqami.replace(/\s+/g, '').replace(/[^\d+]/g, '');
   window.location.href = 'sms:' + tel + '?body=' + encodeURIComponent(text);
   closeModal('smsModal');
-  showToast('📲 SMS ochilmoqda...');
+  showToast(' SMS ochilmoqda...');
 }
 
 /* ============================================
@@ -2869,8 +3111,8 @@ async function confirmTolov() {
   kassaTarix.push(kassaYozuv);
 
   closeModal('tolovModal');
-  if (yangiQoldiq <= 0.01) showToast('🎉 ' + q.ismi + ' to\'liq to\'ladi!', 'purple');
-  else showToast('✅ ' + formatSumma(summa) + ' qabul qilindi!');
+  if (yangiQoldiq <= 0.01) showToast(' ' + q.ismi + ' to\'liq to\'ladi!', 'purple');
+  else showToast(' ' + formatSumma(summa) + ' qabul qilindi!');
   renderQarzdorlar(); renderTolovList(); renderKassa(); renderDashboard();
 }
 
@@ -2909,12 +3151,12 @@ async function confirmAddDebt() {
   var btn = document.getElementById('addDebtBtn');
   btn.disabled = true; btn.textContent = 'Saqlanmoqda...';
   var ok = await supabaseUpdateQarz(q.id, yangiSumma, yangiQoldiq, yangiMaxsulotStr, muddatFinal);
-  btn.disabled = false; btn.textContent = '➕ Qarz qo\'shish';
+  btn.disabled = false; btn.textContent = ' Qarz qo\'shish';
   if (!ok) { showToast('Xatolik!', 'error'); return; }
   q.summa = yangiSumma; q.qoldiq = yangiQoldiq; q.maxsulot = yangiMaxsulotStr;
   if (yangiMuddat) q.muddat = muddatFinal;
   closeModal('addDebtModal');
-  showToast('✅ Qarz qo\'shildi!', 'orange');
+  showToast(' Qarz qo\'shildi!', 'orange');
   renderQarzdorlar(); renderTolovList(); renderDashboard();
 }
 
@@ -2937,12 +3179,12 @@ function startRenewal(id) {
   document.getElementById('formTitle').innerHTML = '<span class="st-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></span> Qayta nasiya berish';
   document.getElementById('formTitle').classList.add('purple');
   document.getElementById('renewBannerContainer').innerHTML =
-    '<div class="alert-banner today"><div class="ab-icon">🔄</div><div class="text">Qayta nasiya: <b style="color:var(--purple);">' + q.ismi + ' ' + q.familyasi + '</b></div></div>';
+    '<div class="alert-banner today"><div class="ab-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/></g></svg></div><div class="text">Qayta nasiya: <b style="color:var(--purple);">' + q.ismi + ' ' + q.familyasi + '</b></div></div>';
   var btn = document.getElementById('saqlashBtn');
-  btn.className = 'btn btn-purple'; btn.innerHTML = '🔄 Qayta nasiyani saqlash';
+  btn.className = 'btn btn-purple'; btn.innerHTML = '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2"/></g></svg> Qayta nasiyani saqlash';
   document.getElementById('cancelRenewBtn').style.display = 'flex';
   goToPage('add');
-  showToast('🔄 Qayta nasiya rejimi', 'purple');
+  showToast(' Qayta nasiya rejimi', 'purple');
 }
 function cancelRenew() {
   renewalClientData = null;
@@ -2953,7 +3195,7 @@ function cancelRenew() {
   document.getElementById('qarzdorForm').reset();
   document.getElementById('summaHint').innerHTML = '';
   var btn = document.getElementById('saqlashBtn');
-  btn.className = 'btn btn-primary'; btn.innerHTML = '💾 Saqlash';
+  btn.className = 'btn btn-primary'; btn.innerHTML = '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash';
   document.getElementById('cancelRenewBtn').style.display = 'none';
 }
 function showHistory(tel, ismi, familyasi) {
@@ -2977,7 +3219,7 @@ function showHistory(tel, ismi, familyasi) {
     html += '<div style="padding:12px;margin-bottom:8px;background:#fff;border-radius:10px;border-left:4px solid ' + (isPaid ? 'var(--success)' : 'var(--danger)') + ';border:1px solid var(--border);">' +
       '<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11px;color:var(--text-muted);font-weight:700;">' + formatDate(h.yaratilgan) + '</span>' +
       '<span class="q-badge ' + (isPaid ? 'success' : 'danger') + '">' + (isPaid ? 'To\'langan' : 'Faol') + '</span></div>' +
-      '<div style="font-size:13px;font-weight:800;margin-bottom:6px;">📦 ' + h.maxsulot + '</div>' +
+      '<div style="font-size:13px;font-weight:800;margin-bottom:6px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg> ' + h.maxsulot + '</div>' +
       '<div style="font-size:11px;color:var(--text-muted);">Jami: <b style="color:var(--text);">' + formatSumma(h.summa) + '</b> | To\'landi: <b style="color:var(--success);">' + formatSumma(h.tolangan || 0) + '</b> | Qoldiq: <b style="color:var(--danger);">' + formatSumma(h.qoldiq) + '</b></div></div>';
   });
   document.getElementById('historyContent').innerHTML = html;
@@ -3036,7 +3278,7 @@ async function confirmDelete() {
   }
   if (!ok) { showToast('Xatolik!', 'error'); return; }
   closeModal('delModal');
-  showToast('🗑 O\'chirildi');
+  showToast(' O\'chirildi');
   renderQarzdorlar(); renderTaminotchilar(); renderIchki(); renderKassa(); renderMoy(); renderDashboard();
 }
 
@@ -3078,17 +3320,17 @@ function showReminderModal() {
   playPingSound();
   var html = '<div style="max-height:55vh;overflow-y:auto;">';
   if (qItems.length > 0) {
-    html += '<div style="font-size:11px;font-weight:800;color:var(--blue);margin-bottom:8px;">💳 NASIYA (' + qItems.length + ')</div>';
+    html += '<div style="font-size:11px;font-weight:800;color:var(--blue);margin-bottom:8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></g></svg> NASIYA (' + qItems.length + ')</div>';
     qItems.forEach(function(q) {
       html += '<div style="padding:12px;margin-bottom:10px;background:#fff;border-radius:12px;border:1px solid var(--border);border-left:4px solid ' + (q.kun === 0 ? 'var(--warning)' : 'var(--danger)') + ';">' +
         '<div style="font-weight:800;font-size:14px;margin-bottom:4px;">' + q.ismi + ' ' + q.familyasi + '</div>' +
         '<div style="font-size:11px;color:' + (q.kun === 0 ? 'var(--warning)' : 'var(--danger)') + ';font-weight:800;margin-bottom:6px;">' + q.text + '</div>' +
         '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">' + q.maxsulot + ' | Qoldiq: <b style="color:var(--danger);">' + q.qoldiq + '</b></div>' +
-        '<a href="tel:' + q.tel + '" style="display:block;padding:9px;text-align:center;background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:9px;color:var(--blue);font-size:12px;font-weight:800;text-decoration:none;">📞 Qo\'ng\'iroq</a></div>';
+        '<a href="tel:' + q.tel + '" style="display:block;padding:9px;text-align:center;background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:9px;color:var(--blue);font-size:12px;font-weight:800;text-decoration:none;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg> Qo\'ng\'iroq</a></div>';
     });
   }
   if (mItems.length > 0) {
-    html += '<div style="font-size:11px;font-weight:800;color:var(--purple);margin:12px 0 8px;">🛢 MOY (' + mItems.length + ')</div>';
+    html += '<div style="font-size:11px;font-weight:800;color:var(--purple);margin:12px 0 8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2s6 7 6 12a6 6 0 1 1-12 0c0-5 6-12 6-12z"/></g></svg> MOY (' + mItems.length + ')</div>';
     mItems.forEach(function(m) {
       var color = 'var(--purple)';
       if (m.qolganKm <= 0 || (m.sanaKun !== null && m.sanaKun < 0)) color = 'var(--danger)';
@@ -3096,19 +3338,19 @@ function showReminderModal() {
 
       var detail = '';
       if (m.qolganKm <= 1500) {
-        detail += '📊 Probeg: <b>' + (m.qolganKm <= 0 ? formatProbeg(Math.abs(m.qolganKm)) + ' yurilgan (o\'tgan!)' : formatProbeg(m.qolganKm) + ' qoldi') + '</b>';
+        detail += '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></g></svg> Probeg: <b>' + (m.qolganKm <= 0 ? formatProbeg(Math.abs(m.qolganKm)) + ' yurilgan (o\'tgan!)' : formatProbeg(m.qolganKm) + ' qoldi') + '</b>';
       }
       if (m.sanaKun !== null) {
         if (detail) detail += '<br>';
-        detail += '📅 Sana: <b>' + (m.sanaKun < 0 ? Math.abs(m.sanaKun) + ' kun o\'tgan' : m.sanaKun === 0 ? 'BUGUN!' : m.sanaKun + ' kun qoldi') + '</b>';
+        detail += '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> Sana: <b>' + (m.sanaKun < 0 ? Math.abs(m.sanaKun) + ' kun o\'tgan' : m.sanaKun === 0 ? 'BUGUN!' : m.sanaKun + ' kun qoldi') + '</b>';
       }
 
       html += '<div style="padding:12px;margin-bottom:10px;background:#fff;border-radius:12px;border:1px solid var(--border);border-left:4px solid ' + color + ';">' +
         '<div style="font-weight:800;font-size:14px;margin-bottom:4px;">' + m.ism + '</div>' +
-        '<div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">🚗 ' + m.marka + ' • ' + m.raqam + '</div>' +
+        '<div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m5 11 2-5h10l2 5M3 11h18l-1 8h-2v-2H6v2H4z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></g></svg> ' + m.marka + ' • ' + m.raqam + '</div>' +
         '<div style="font-size:11px;color:' + color + ';font-weight:800;margin-bottom:6px;">' + m.text + '</div>' +
         '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;line-height:1.6;">' + detail + '</div>' +
-        '<a href="tel:' + m.tel + '" style="display:block;padding:9px;text-align:center;background:var(--purple-bg);border:1px solid #d8b4fe;border-radius:9px;color:#7c3aed;font-size:12px;font-weight:800;text-decoration:none;">📞 Qo\'ng\'iroq</a></div>';
+        '<a href="tel:' + m.tel + '" style="display:block;padding:9px;text-align:center;background:var(--purple-bg);border:1px solid #d8b4fe;border-radius:9px;color:#7c3aed;font-size:12px;font-weight:800;text-decoration:none;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></g></svg> Qo\'ng\'iroq</a></div>';
     });
   }
   html += '</div>';
@@ -3125,23 +3367,23 @@ function sendNotification(items) {
   playPingSound();
   if (items.length === 1) {
     var q = items[0];
-    new Notification('🔔 PAM Nasiya', { body: (q.ismi || q.ism) + '\n' + q.text, icon: 'icon-192.png' });
+    new Notification(' PAM Nasiya', { body: (q.ismi || q.ism) + '\n' + q.text, icon: 'icon-192.png' });
   } else {
-    new Notification('🔔 PAM Nasiya - ' + items.length, { body: items.slice(0, 3).map(function(q) { return '• ' + (q.ismi || q.ism); }).join('\n'), icon: 'icon-192.png' });
+    new Notification(' PAM Nasiya - ' + items.length, { body: items.slice(0, 3).map(function(q) { return '• ' + (q.ismi || q.ism); }).join('\n'), icon: 'icon-192.png' });
   }
 }
 function requestNotifPermission() {
   if (!('Notification' in window)) { showToast('Qo\'llab-quvvatlanmaydi', 'error'); return; }
   if (Notification.permission === 'granted') { showToast('Allaqachon yoqilgan!'); return; }
   Notification.requestPermission().then(function(perm) {
-    if (perm === 'granted') { showToast('✅ Yoqildi!'); renderNotifBanner(); }
+    if (perm === 'granted') { showToast(' Yoqildi!'); renderNotifBanner(); }
   });
 }
 function renderNotifBanner() {
   var banner = document.getElementById('notifBanner');
   if (!('Notification' in window)) { banner.innerHTML = ''; return; }
   if (Notification.permission === 'granted') { banner.innerHTML = ''; return; }
-  banner.innerHTML = '<div class="notif-banner"><div class="nb-icon">🔔</div><div class="nb-text"><h4>Eslatmalarni yoqing</h4><p>Ping ovozi + notification</p></div><button class="nb-btn" onclick="requestNotifPermission()">Yoqish</button></div>';
+  banner.innerHTML = '<div class="notif-banner"><div class="nb-icon"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></g></svg></div><div class="nb-text"><h4>Eslatmalarni yoqing</h4><p>Ping ovozi + notification</p></div><button class="nb-btn" onclick="requestNotifPermission()">Yoqish</button></div>';
 }
 
 /* ============================================
@@ -3154,13 +3396,13 @@ window.addEventListener('beforeinstallprompt', function(e) {
 async function installPWA() {
   if (!deferredPrompt) {
     var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    if (isIOS) alert("📱 iPhone/iPad:\n\nShare → 'Bosh ekranga qo\'shish'");
-    else alert("💻 Brauzer manzil qatoridagi ⊕ belgisini bosing.");
+    if (isIOS) alert(" iPhone/iPad:\n\nShare → 'Bosh ekranga qo\'shish'");
+    else alert(" Brauzer manzil qatoridagi ⊕ belgisini bosing.");
     return;
   }
   deferredPrompt.prompt();
   var result = await deferredPrompt.userChoice;
-  if (result.outcome === 'accepted') showToast('🎉 O\'rnatildi!');
+  if (result.outcome === 'accepted') showToast(' O\'rnatildi!');
   deferredPrompt = null;
 }
 
@@ -3192,7 +3434,7 @@ async function init() {
     qarzdorlar = data;
     renderQarzdorlar();
     renderTolovList();
-    if (qarzdorlar.length > 0) setTimeout(function() { showToast('✅ ' + qarzdorlar.length + ' ta qarzdor'); }, 300);
+    if (qarzdorlar.length > 0) setTimeout(function() { showToast(' ' + qarzdorlar.length + ' ta qarzdor'); }, 300);
   }
 
   var rData = await supabaseGetRasxodlar();
