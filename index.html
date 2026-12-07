@@ -993,6 +993,96 @@ body {
   z-index: 1200 !important;
 }
 
+
+
+/* ===== MOBILE SAFE-AREA + BOTTOM MENU / FAB FIX ===== */
+@media (max-width: 899px) {
+  html, body {
+    width: 100% !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+  }
+  body {
+    padding-bottom: calc(126px + var(--safe-bottom)) !important;
+  }
+  .bottom-nav {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 0 !important;
+    min-height: calc(76px + var(--safe-bottom)) !important;
+    padding: 7px 3px calc(8px + var(--safe-bottom)) !important;
+    border-radius: 22px 22px 0 0 !important;
+    z-index: 1200 !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav .nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 3px 0 2px !important;
+    gap: 3px !important;
+    overflow: visible !important;
+  }
+  .bottom-nav .nav-item .nav-icon {
+    width: clamp(31px, 9.5vw, 40px) !important;
+    height: clamp(31px, 9.5vw, 40px) !important;
+    flex: 0 0 auto !important;
+    border-radius: 12px !important;
+  }
+  .bottom-nav .nav-item .nav-icon .nav-photo-icon {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .bottom-nav .nav-item > span:last-child {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+    font-size: clamp(7px, 2.15vw, 9px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.2px !important;
+  }
+  /* The add (+) control must sit above the dock, never behind it. */
+  .fab {
+    position: fixed !important;
+    right: max(14px, calc(env(safe-area-inset-right, 0px) + 12px)) !important;
+    bottom: calc(88px + var(--safe-bottom)) !important;
+    width: 54px !important;
+    height: 54px !important;
+    z-index: 1400 !important;
+    pointer-events: auto !important;
+    box-shadow: 0 10px 26px rgba(37, 99, 235, .38), 0 0 0 4px rgba(255,255,255,.46) !important;
+  }
+  .fab svg {
+    width: 25px !important;
+    height: 25px !important;
+  }
+}
+@media (max-width: 360px) {
+  .bottom-nav .nav-item .nav-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .bottom-nav .nav-item > span:last-child {
+    font-size: 7px !important;
+  }
+}
+
 </style>
 </head>
 <body>
