@@ -202,8 +202,10 @@
   .q-money .m-value.green { color: var(--success); }
   .q-money .m-value.red { color: var(--danger); }
   .q-money .m-value.teal { color: var(--teal); }
-  .q-actions { display: grid; grid-template-columns: 1fr 1fr 1fr 44px; gap: 6px; margin-top: 10px; }
-  .q-actions.with-renewal { grid-template-columns: repeat(6, minmax(0, 1fr)) 44px; }
+  .q-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 10px; width:100%; box-sizing:border-box; }
+  .q-actions.with-renewal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .q-actions .qa-btn { width:100%; min-width:0; min-height:40px; box-sizing:border-box; white-space:nowrap; }
+  .q-payment-history-btn { display:block; width:100%; box-sizing:border-box; text-align:center; min-height:40px; }
   .qa-btn { padding: 10px 4px; border-radius: 10px; border: none; font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; color: white; font-family: inherit; }
   .qa-btn:active { transform: scale(0.92); }
   .qa-btn.call { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
@@ -621,6 +623,14 @@ body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fix
 .nav-item[data-page].active .nav-icon{background:linear-gradient(145deg,#3b82f6,#1d4ed8)!important;box-shadow:0 8px 18px rgba(37,99,235,.40)!important}
 .nav-item[data-page].active .nav-icon .ico{stroke:#fff!important}
 .nav-item.active{color:#1d4ed8!important}
+/* Qarzdor bo'yicha bo'lib to'lash tarixi */
+.q-payment-history-btn{margin-top:10px!important;border-color:#cfe0fa!important;background:linear-gradient(135deg,#f4f8ff,#eaf2ff)!important;color:#1557c0!important}
+.q-payment-history-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.q-payment-history-item{padding:13px 14px;border:1px solid #dce8f7;border-left:4px solid #10b981;border-radius:13px;background:#fbfdff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q-payment-history-item .qph-left{min-width:0;flex:1}
+.q-payment-history-item .qph-date{font-size:11px;color:#64748b;font-weight:700;margin-bottom:5px}
+.q-payment-history-item .qph-caption{font-size:10px;color:#94a3b8;font-weight:600}
+.q-payment-history-item .qph-amount{font-size:14px;font-weight:900;color:#059669;white-space:nowrap}
 
 </style>
 </head>
@@ -926,7 +936,7 @@ body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fix
       <div class="form-group"><label>Yashash joyi *</label><input type="text" class="form-control" id="yashashJoyi" required></div>
       <div class="form-group"><label>Telefon raqami *</label><input type="tel" class="form-control" id="telRaqami" required></div>
       <div class="form-group"><label>Olingan maxsulot *</label><input type="text" class="form-control" id="maxsulot" required></div>
-      <div class="form-group"><label>Qarz summasi (so'm) *</label><input type="text" inputmode="numeric" class="form-control" id="summa" required><div class="input-hint" id="summaHint"></div></div>
+      <div class="form-group"><label>Qarz valyutasi *</label><div class="curr-toggle" id="qarzdorValyutaToggle"><button type="button" class="active" data-curr="UZS" onclick="setQarzdorValyuta('UZS')">UZS so'm</button><button type="button" data-curr="USD" onclick="setQarzdorValyuta('USD')">USD $</button></div></div><div class="form-group"><label>Qarz summasi *</label><input type="text" inputmode="decimal" class="form-control" id="summa" required><div class="input-hint" id="summaHint"></div></div>
       <div class="form-group"><label>Qaytarish muddati *</label><input type="date" class="form-control" id="muddat" required></div>
       <button type="submit" class="btn btn-primary" id="saqlashBtn"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button>
       <button type="button" class="btn btn-danger" style="margin-top:10px;display:none;" id="cancelRenewBtn" onclick="cancelRenew()">Bekor qilish</button>
@@ -1022,7 +1032,7 @@ body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fix
 
 <div class="modal-overlay" id="moySmsModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6"/></svg></div>Moy SMS</div><textarea id="moySmsText" class="form-control" rows="8" style="font-size:13px;line-height:1.6;"></textarea><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('moySmsModal')">Bekor</button><button class="btn btn-success" onclick="sendMoySms()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg> Yuborish</button></div></div></div>
 
-<div class="modal-overlay" id="addDebtModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Qarzga qarz qo'shish</div><div class="info-box orange" id="addDebtInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addDebtMaxsulot"></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="numeric" class="form-control" id="addDebtSumma"><div class="input-hint" id="addDebtSummaHint"></div></div><div class="form-group"><label>Yangi muddat</label><input type="date" class="form-control" id="addDebtMuddat"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addDebtModal')">Bekor</button><button class="btn btn-orange" id="addDebtBtn" onclick="confirmAddDebt()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Qo'shish</button></div></div></div>
+<div class="modal-overlay" id="addDebtModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Qarzga qarz qo'shish</div><div class="info-box orange" id="addDebtInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addDebtMaxsulot"></div><div class="form-group"><label>Summa *</label><input type="text" inputmode="decimal" class="form-control" id="addDebtSumma"><div class="input-hint" id="addDebtSummaHint"></div></div><div class="form-group"><label>Yangi muddat</label><input type="date" class="form-control" id="addDebtMuddat"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('addDebtModal')">Bekor</button><button class="btn btn-orange" id="addDebtBtn" onclick="confirmAddDebt()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></svg> Qo'shish</button></div></div></div>
 
 <div class="modal-overlay" id="addTaminotchiQarzModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--orange);"><div class="mt-icon" style="background:#fff7ed;color:#f97316;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg></div>Ta'minotchiga yangi tovar qo'shish</div><div class="info-box orange" id="addTCQarzInfoBox"></div><div class="form-group"><label>Yangi maxsulot *</label><input type="text" class="form-control" id="addTCQarzMaxsulot" placeholder="Ehtiyot qismlar"></div><div class="form-group">
         <label>Valyuta</label>
@@ -1040,7 +1050,7 @@ body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fix
   <div class="form-group"><label>Izoh</label><input type="text" class="form-control" id="editTCIzoh"></div>
   <div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('editTaminotchiModal')">Bekor</button><button class="btn btn-purple" id="editTCBtn" onclick="confirmEditTaminotchi()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-7h10v7"/></g></svg> Saqlash</button></div></div></div>
 
-<div class="modal-overlay" id="tolovModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/></svg></div>To'lovni qabul qilish</div><div class="info-box" id="tolovInfoBox"></div><div class="form-group"><label>To'lanayotgan summa</label><input type="text" inputmode="numeric" class="form-control" id="tolovSumma"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('tolovModal')">Bekor</button><button class="btn btn-success" id="tolovBtn" onclick="confirmTolov()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Tasdiqlash</button></div></div></div>
+<div class="modal-overlay" id="tolovModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/></svg></div>To'lovni qabul qilish</div><div class="info-box" id="tolovInfoBox"></div><div class="form-group"><label>To'lov valyutasi</label><div class="curr-toggle" id="qarzdorTolovValyutaToggle"><button type="button" class="active" data-curr="UZS" onclick="setQarzdorTolovValyuta('UZS')">UZS so'm</button><button type="button" data-curr="USD" onclick="setQarzdorTolovValyuta('USD')">USD $</button></div></div><div class="form-group"><label>To'lanayotgan summa</label><input type="text" inputmode="decimal" class="form-control" id="tolovSumma"></div><div class="modal-actions"><button class="btn btn-danger" onclick="closeModal('tolovModal')">Bekor</button><button class="btn btn-success" id="tolovBtn" onclick="confirmTolov()"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></g></svg> Tasdiqlash</button></div></div></div>
 
 <div class="modal-overlay" id="taminotchiPulModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--success);"><div class="mt-icon" style="background:#ecfdf5;color:#10b981;"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>To'lov qilish</div><div class="info-box" id="taminotchiInfoBox"></div>
     <div class="form-group">
@@ -1082,6 +1092,8 @@ body{background:linear-gradient(180deg,#e6f0ff 0,#f5f8ff 280px,#f5f8ff 100%) fix
 <div class="modal-overlay" id="reminderModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--danger);"><div class="mt-icon" style="background:#fef2f2;color:#ef4444;"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>Eslatmalar</div><div id="reminderContent"></div><div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('reminderModal')" style="grid-column:1/-1;">Yopish</button></div></div></div>
 
 <div class="modal-overlay" id="historyModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--purple);"><div class="mt-icon" style="background:#f3e8ff;color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>Nasiya tarixi</div><div id="historyContent"></div><div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('historyModal')" style="grid-column:1/-1;">Yopish</button></div></div></div>
+
+<div class="modal-overlay" id="qarzdorTolovTarixiModal"><div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" style="color:var(--success);"><div class="mt-icon" style="background:#ecfdf5;color:#059669;"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>Qarzdor to'lovlari tarixi</div><div id="qarzdorTolovTarixiContent"></div><div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('qarzdorTolovTarixiModal')" style="grid-column:1/-1;">Yopish</button></div></div></div>
 
 <div class="toast" id="toast"></div>
 <button class="fab" id="fab" onclick="goToPage('add')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><script>
@@ -1127,6 +1139,10 @@ var selectedChiqimCurr = 'UZS';
 var selectedTolovTur = 'full';
 var selectedTolovPayCurr = 'UZS';
 var selectedAddTCQarzCurr = 'UZS';
+var selectedQarzdorValyuta = 'UZS';
+var selectedQarzdorTolovValyuta = 'UZS';
+function setQarzdorValyuta(c) { selectedQarzdorValyuta=c; document.querySelectorAll('#qarzdorValyutaToggle button').forEach(function(b){var a=b.dataset.curr===c;b.classList.toggle('active',a);b.style.background=a?'#2563eb':'';b.style.color=a?'#fff':'';}); var el=document.getElementById('summa'); if(el) el.inputMode=c==='USD'?'decimal':'numeric'; }
+function setQarzdorTolovValyuta(c) { selectedQarzdorTolovValyuta=c; document.querySelectorAll('#qarzdorTolovValyutaToggle button').forEach(function(b){var a=b.dataset.curr===c;b.classList.toggle('active',a);b.style.background=a?'#10b981':'';b.style.color=a?'#fff':'';}); var el=document.getElementById('tolovSumma'); if(el) el.inputMode=c==='USD'?'decimal':'numeric'; }
 var currentTCTab = 'qarzli';
 var currentMoyTab = 'kutayotgan';
 var pingEnabled = localStorage.getItem('pam_ping_enabled') === 'true';
@@ -1152,6 +1168,14 @@ function formatDate(d) {
   if (!d) return '-';
   var dt = new Date(d);
   return String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth()+1).padStart(2, '0') + '.' + dt.getFullYear();
+}
+function formatDateTime(value) {
+  if (!value) return 'Sana vaqti ko\'rsatilmagan';
+  var dt = new Date(value);
+  if (isNaN(dt.getTime())) return 'Sana vaqti ko\'rsatilmagan';
+  var sana = String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth()+1).padStart(2, '0') + '.' + dt.getFullYear();
+  var vaqt = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  return sana + ' • ' + vaqt;
 }
 function formatSumma(n, currency) {
   currency = currency || 'UZS';
@@ -1294,6 +1318,67 @@ function getClientHistory(q) {
   }).sort(function(a, b) { return new Date(b.yaratilgan) - new Date(a.yaratilgan); });
 }
 
+/* Qarzdor to'lovlari tarixi kassa yozuvining izohida maxsus belgi bilan saqlanadi.
+   Shu sabab Supabase bazasiga yangi jadval yoki ustun qo'shish shart emas. */
+var QARZDOR_TOLOV_META_PREFIX = '[[PAM_QARZDOR_TOLOV:';
+function getQarzdorTolovMeta(kassaItem) {
+  var izoh = String((kassaItem && kassaItem.izoh) || '');
+  var start = izoh.indexOf(QARZDOR_TOLOV_META_PREFIX);
+  if (start < 0) return null;
+  var dataStart = start + QARZDOR_TOLOV_META_PREFIX.length;
+  var end = izoh.indexOf(']]', dataStart);
+  if (end < 0) return null;
+  try { return JSON.parse(decodeURIComponent(izoh.slice(dataStart, end))); }
+  catch (e) { return null; }
+}
+function buildQarzdorTolovIzoh(q, summa, timestamp, currency) {
+  var meta = { qarzdorId: q.id, amount: Number(summa), currency: currency || q.valyuta || 'UZS', timestamp: timestamp };
+  return 'Qarz to\'lovi: ' + q.ismi + ' ' + q.familyasi + ' ' + QARZDOR_TOLOV_META_PREFIX + encodeURIComponent(JSON.stringify(meta)) + ']]';
+}
+function getKassaDisplayIzoh(kassaItem) {
+  var izoh = String((kassaItem && kassaItem.izoh) || '');
+  var markerAt = izoh.indexOf(QARZDOR_TOLOV_META_PREFIX);
+  if (markerAt >= 0) izoh = izoh.slice(0, markerAt).trim();
+  return izoh || 'Izohsiz';
+}
+function getQarzdorTolovTarixi(q) {
+  return kassaTarix.map(function(k) {
+    var meta = getQarzdorTolovMeta(k);
+    if (!meta || String(meta.qarzdorId) !== String(q.id)) return null;
+    return {
+      id: k.id,
+      summa: Number(meta.amount !== undefined ? meta.amount : k.summa) || 0,
+      valyuta: meta.currency || k.valyuta || 'UZS',
+      sanaVaqt: meta.timestamp || k.sana || k.yaratilgan || null
+    };
+  }).filter(Boolean).sort(function(a, b) {
+    return new Date(b.sanaVaqt || 0) - new Date(a.sanaVaqt || 0);
+  });
+}
+function openQarzdorTolovTarixi(id) {
+  var q = qarzdorlar.find(function(x) { return String(x.id) === String(id); });
+  if (!q) return;
+  var tarix = getQarzdorTolovTarixi(q);
+  var tarixJami = tarix.reduce(function(sum, item) { return sum + item.summa; }, 0);
+  var html = '<div class="info-box green">' +
+    '<div class="info-row"><span class="lbl">Qarzdor</span><span class="val">' + q.ismi + ' ' + q.familyasi + '</span></div>' +
+    '<div class="info-row"><span class="lbl">To\'lovlar soni</span><span class="val">' + tarix.length + ' ta</span></div>' +
+    '<div class="info-row"><span class="lbl">Tarixdagi jami</span><span class="val" style="color:var(--success);">' + formatSumma(tarixJami, q.valyuta || 'UZS') + '</span></div>' +
+    '</div>';
+  if (!tarix.length) {
+    html += '<div class="empty-state"><div class="em-icon">◷</div><h3>To\'lov tarixi hozircha yo\'q</h3><p>Qarzdor to\'lov qilganida summa, sana va vaqt shu yerda saqlanadi.</p></div>';
+  } else {
+    html += '<div class="q-payment-history-list">';
+    tarix.forEach(function(item, index) {
+      html += '<div class="q-payment-history-item"><div class="qph-left"><div class="qph-date">' + formatDateTime(item.sanaVaqt) + '</div><div class="qph-caption">' + (index + 1) + '-to\'lov</div></div><div class="qph-amount">+' + formatSumma(item.summa, item.valyuta) + '</div></div>';
+    });
+    html += '</div>';
+  }
+  html += '<p class="modal-desc" style="margin-top:14px;">Ushbu tarix funksiya qo\'shilganidan keyingi to\'lovlarni ko\'rsatadi. Avvalgi to\'lovlarning aniq vaqti bazada saqlanmagan bo\'lishi mumkin.</p>';
+  document.getElementById('qarzdorTolovTarixiContent').innerHTML = html;
+  openModal('qarzdorTolovTarixiModal');
+}
+
 var toastTimer;
 function showToast(msg, type) {
   type = type || '';
@@ -1395,7 +1480,7 @@ function attachProbegInput(elementId, hintId) {
 }
 
 function setupAllInputs() {
-  attachIntegerInput('summa', 'summaHint', 'UZS');
+  attachDecimalInput('summa', 'summaHint', 'UZS');
   attachIntegerInput('tolovSumma', null, 'UZS');
   attachIntegerInput('addDebtSumma', 'addDebtSummaHint', 'UZS');
   attachIntegerInput('ichkiSumma', 'ichkiSummaHint', 'UZS');
@@ -1466,7 +1551,7 @@ async function supabaseGetAll() {
         yashashJoyi: d.yashash_joyi, telRaqami: d.tel_raqami,
         maxsulot: d.maxsulot, summa: Number(d.summa),
         tolangan: Number(d.tolangan), qoldiq: Number(d.qoldiq),
-        muddat: d.muddat, yaratilgan: d.yaratilgan
+        muddat: d.muddat, yaratilgan: d.yaratilgan, valyuta: d.valyuta || 'UZS'
       };
     });
   } catch (e) { setSyncStatus('offline', 'Oflayn'); return null; }
@@ -1478,7 +1563,7 @@ async function supabaseInsert(q) {
       yashash_joyi: q.yashashJoyi, tel_raqami: q.telRaqami,
       maxsulot: q.maxsulot, summa: q.summa,
       tolangan: q.tolangan || 0, qoldiq: q.qoldiq,
-      muddat: q.muddat, yaratilgan: q.yaratilgan || new Date().toISOString()
+      muddat: q.muddat, yaratilgan: q.yaratilgan || new Date().toISOString(), valyuta: q.valyuta || 'UZS'
     }]);
     return !res.error;
   } catch (e) { return false; }
@@ -1956,6 +2041,7 @@ function renderQarzdorlar() {
     var isPaid = q.qoldiq <= 0.01;
     var history = getClientHistory(q);
     var nasyaCount = history.length;
+    var paymentHistoryCount = getQarzdorTolovTarixi(q).length;
 
     return '<div class="qarzdor-card ' + holat.type + '" style="animation-delay:' + (i * 0.03) + 's">' +
       '<div class="q-header">' +
@@ -1972,9 +2058,9 @@ function renderQarzdorlar() {
       '<div class="q-info"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v9l9 5 9-5V8M12 13v9"/></g></svg> <b>' + q.maxsulot + '</b></div>' +
       '<div class="progress-bar"><div class="progress-fill' + (holat.type === 'overdue' ? ' danger' : holat.type === 'today' ? ' warning' : '') + '" style="width:' + percent + '%"></div></div>' +
       '<div class="q-money">' +
-        '<div><div class="m-label">Jami</div><div class="m-value">' + formatSumma(q.summa) + '</div></div>' +
-        '<div><div class="m-label">To\'landi</div><div class="m-value green">' + formatSumma(tolangan) + '</div></div>' +
-        '<div><div class="m-label">Qoldiq</div><div class="m-value ' + (isPaid ? 'green' : 'red') + '">' + formatSumma(q.qoldiq) + '</div></div>' +
+        '<div><div class="m-label">Jami</div><div class="m-value">' + formatSumma(q.summa, q.valyuta || 'UZS') + '</div></div>' +
+        '<div><div class="m-label">To\'landi</div><div class="m-value green">' + formatSumma(tolangan, q.valyuta || 'UZS') + '</div></div>' +
+        '<div><div class="m-label">Qoldiq</div><div class="m-value ' + (isPaid ? 'green' : 'red') + '">' + formatSumma(q.qoldiq, q.valyuta || 'UZS') + '</div></div>' +
       '</div>' +
       '<div class="q-info" style="margin-top:8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></g></svg> Muddat: <b style="color:var(--text);">' + formatDate(q.muddat) + '</b></div>' +
       '<div class="q-actions with-renewal">' +
@@ -1993,6 +2079,7 @@ function renderQarzdorlar() {
         '<button class="qa-btn edit" title="Telefonni o\'zgartirish" onclick="openEditQarzdorPhone(' + q.id + ')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="m4 16-.8 4.8L8 20l12-12-4-4L4 16zM14.5 5.5l4 4"/></g></svg>️</button>' +
         '<button class="qa-btn del" onclick="openDeleteModal(' + q.id + ', \'qarzdor\')"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button>' +
       '</div>' +
+      '<button class="moy-history-btn q-payment-history-btn" onclick="openQarzdorTolovTarixi(' + q.id + ')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> TO\'LOV TARIXI (' + paymentHistoryCount + ')</button>' +
     '</div>';
   }).join('');
 }
@@ -2366,10 +2453,11 @@ function renderKassa() {
   }
   var sorted = kassaTarix.slice().sort(function(a, b) { return b.id - a.id; });
   list.innerHTML = sorted.slice(0, 100).map(function(k, i) {
+    var kassaDateText = formatDate(k.sana || k.yaratilgan);
     return '<div class="kassa-item ' + k.tur + '" style="animation-delay:' + (i * 0.02) + 's">' +
       '<div class="k-icon">' + (k.tur === 'kirim' ? '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></g></svg>' : '<svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></g></svg>') + '</div>' +
       '<div class="k-info"><h4>' + (k.tur === 'kirim' ? 'Kirim' : 'Chiqim') + ' ' + (k.valyuta === 'USD' ? '(USD)' : '') + '</h4>' +
-      '<p>' + (k.izoh || 'Izohsiz') + ' • ' + formatDate(k.sana || k.yaratilgan) + '</p></div>' +
+      '<p>' + getKassaDisplayIzoh(k) + ' • ' + kassaDateText + '</p></div>' +
       '<div class="k-summa">' + (k.tur === 'kirim' ? '+' : '-') + formatSummaShort(k.summa, k.valyuta) + '</div>' +
       '<button class="qa-btn del" onclick="openDeleteModal(' + k.id + ', \'kassa\')" style="padding:8px;margin-left:8px;"><svg class="ico emoji-icon" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/></g></svg></button></div>';
   }).join('');
@@ -3021,7 +3109,7 @@ document.getElementById('qarzdorForm').addEventListener('submit', async function
     if (!el.value.trim()) { el.classList.add('error'); valid = false; setTimeout(function() { el.classList.remove('error'); }, 1500); }
   });
   if (!valid) { showToast('Barcha maydonlarni to\'ldiring!', 'error'); return; }
-  var summa = Math.round(Number(document.getElementById('summa').value));
+  var summa = selectedQarzdorValyuta === 'USD' ? Number(document.getElementById('summa').value.replace(/,/g, '.')) : Math.round(Number(document.getElementById('summa').value));
   if (!summa || summa <= 0) { showToast('Summa!', 'error'); return; }
 
   var btn = document.getElementById('saqlashBtn');
@@ -3036,7 +3124,7 @@ document.getElementById('qarzdorForm').addEventListener('submit', async function
     yashashJoyi: document.getElementById('yashashJoyi').value.trim(),
     telRaqami: document.getElementById('telRaqami').value.trim(),
     maxsulot: document.getElementById('maxsulot').value.trim(),
-    summa: summa, tolangan: 0, qoldiq: summa,
+    summa: summa, tolangan: 0, qoldiq: summa, valyuta: selectedQarzdorValyuta,
     muddat: document.getElementById('muddat').value,
     yaratilgan: new Date().toISOString()
   };
@@ -3053,6 +3141,7 @@ document.getElementById('qarzdorForm').addEventListener('submit', async function
     setTimeout(function() { goToPage('qarzdorlar'); }, 700);
   } else {
     this.reset();
+    selectedQarzdorValyuta='UZS'; setQarzdorValyuta('UZS');
     document.getElementById('summaHint').innerHTML = '';
     showToast(' Qarzdor qo\'shildi!');
     setTimeout(function() { goToPage('qarzdorlar'); }, 500);
@@ -3149,16 +3238,18 @@ function openTolovModal(id) {
   if (!q) return;
   document.getElementById('tolovInfoBox').innerHTML =
     '<div class="info-row"><span class="lbl">Qarzdor</span><span class="val">' + q.ismi + ' ' + q.familyasi + '</span></div>' +
-    '<div class="info-row"><span class="lbl">Jami</span><span class="val">' + formatSumma(q.summa) + '</span></div>' +
-    '<div class="info-row"><span class="lbl">To\'langan</span><span class="val" style="color:var(--success);">' + formatSumma(q.tolangan || 0) + '</span></div>' +
-    '<div class="info-row"><span class="lbl">Qoldiq</span><span class="val" style="color:var(--danger);">' + formatSumma(q.qoldiq) + '</span></div>';
+    '<div class="info-row"><span class="lbl">Jami</span><span class="val">' + formatSumma(q.summa, q.valyuta || 'UZS') + '</span></div>' +
+    '<div class="info-row"><span class="lbl">To\'langan</span><span class="val" style="color:var(--success);">' + formatSumma(q.tolangan || 0, q.valyuta || 'UZS') + '</span></div>' +
+    '<div class="info-row"><span class="lbl">Qoldiq</span><span class="val" style="color:var(--danger);">' + formatSumma(q.qoldiq, q.valyuta || 'UZS') + '</span></div>';
+  selectedQarzdorTolovValyuta=q.valyuta || 'UZS'; setQarzdorTolovValyuta(selectedQarzdorTolovValyuta);
+  document.querySelectorAll('#qarzdorTolovValyutaToggle button').forEach(function(b){b.disabled=b.dataset.curr!==selectedQarzdorTolovValyuta; b.style.opacity=b.disabled?'.45':'1';});
   document.getElementById('tolovSumma').value = '';
   openModal('tolovModal');
 }
 async function confirmTolov() {
   var q = qarzdorlar.find(function(x) { return x.id === currentTolovId; });
   if (!q) return;
-  var summa = Math.round(Number(document.getElementById('tolovSumma').value));
+  var summa = (q.valyuta || 'UZS') === 'USD' ? Number(document.getElementById('tolovSumma').value.replace(/,/g, '.')) : Math.round(Number(document.getElementById('tolovSumma').value));
   if (!summa || summa <= 0) { showToast('Summa!', 'error'); return; }
   if (summa > q.qoldiq) { showToast('Summa > Qoldiq!', 'error'); return; }
 
@@ -3166,18 +3257,36 @@ async function confirmTolov() {
   btn.disabled = true;
   var yangiTolangan = (q.tolangan || 0) + summa;
   var yangiQoldiq = q.summa - yangiTolangan;
-  var ok = await supabaseUpdateTolov(q.id, yangiTolangan, yangiQoldiq);
-  btn.disabled = false;
-  if (!ok) { showToast('Xatolik!', 'error'); return; }
-  q.tolangan = yangiTolangan; q.qoldiq = yangiQoldiq;
+  var paymentTimestamp = new Date().toISOString();
+  var kassaYozuv = {
+    id: Date.now() + 5,
+    tur: 'kirim',
+    summa: summa,
+    valyuta: q.valyuta || 'UZS',
+    izoh: buildQarzdorTolovIzoh(q, summa, paymentTimestamp, q.valyuta || 'UZS')
+  };
 
-  var kassaYozuv = { id: Date.now() + 5, tur: 'kirim', summa: summa, valyuta: 'UZS', izoh: 'Qarz: ' + q.ismi + ' ' + q.familyasi };
-  await supabaseInsertKassa(kassaYozuv);
+  /* Avval tarix yozuvi saqlanadi. Tarix saqlanmasa, qarz summasi o'zgartirilmaydi. */
+  var kassaOK = await supabaseInsertKassa(kassaYozuv);
+  if (!kassaOK) {
+    btn.disabled = false;
+    showToast('To\'lov tarixi saqlanmadi. Qayta urinib ko\'ring!', 'error');
+    return;
+  }
+  var ok = await supabaseUpdateTolov(q.id, yangiTolangan, yangiQoldiq);
+  if (!ok) {
+    await supabaseDeleteKassa(kassaYozuv.id);
+    btn.disabled = false;
+    showToast('Xatolik! To\'lov saqlanmadi.', 'error');
+    return;
+  }
+  btn.disabled = false;
+  q.tolangan = yangiTolangan; q.qoldiq = yangiQoldiq;
   kassaTarix.push(kassaYozuv);
 
   closeModal('tolovModal');
   if (yangiQoldiq <= 0.01) showToast(' ' + q.ismi + ' to\'liq to\'ladi!', 'purple');
-  else showToast(' ' + formatSumma(summa) + ' qabul qilindi!');
+  else showToast(' ' + formatSumma(summa, q.valyuta || 'UZS') + ' qabul qilindi!');
   renderQarzdorlar(); renderTolovList(); renderKassa(); renderDashboard();
 }
 
@@ -3191,8 +3300,8 @@ function openAddDebtModal(id) {
   document.getElementById('addDebtInfoBox').innerHTML =
     '<div class="info-row"><span class="lbl">Qarzdor</span><span class="val">' + q.ismi + ' ' + q.familyasi + '</span></div>' +
     '<div class="info-row"><span class="lbl">Hozirgi</span><span class="val">' + q.maxsulot + '</span></div>' +
-    '<div class="info-row"><span class="lbl">Jami</span><span class="val">' + formatSumma(q.summa) + '</span></div>' +
-    '<div class="info-row"><span class="lbl">Qoldiq</span><span class="val" style="color:var(--danger);">' + formatSumma(q.qoldiq) + '</span></div>';
+    '<div class="info-row"><span class="lbl">Jami</span><span class="val">' + formatSumma(q.summa, q.valyuta || 'UZS') + '</span></div>' +
+    '<div class="info-row"><span class="lbl">Qoldiq</span><span class="val" style="color:var(--danger);">' + formatSumma(q.qoldiq, q.valyuta || 'UZS') + '</span></div>';
   document.getElementById('addDebtMaxsulot').value = '';
   document.getElementById('addDebtSumma').value = '';
   document.getElementById('addDebtSummaHint').innerHTML = '';
@@ -3203,7 +3312,7 @@ async function confirmAddDebt() {
   var q = qarzdorlar.find(function(x) { return x.id === currentAddDebtId; });
   if (!q) return;
   var yangiMaxsulot = document.getElementById('addDebtMaxsulot').value.trim();
-  var qoshimchaSumma = Math.round(Number(document.getElementById('addDebtSumma').value));
+  var qoshimchaSumma = (q.valyuta || 'UZS') === 'USD' ? Number(document.getElementById('addDebtSumma').value.replace(/,/g, '.')) : Math.round(Number(document.getElementById('addDebtSumma').value));
   var yangiMuddat = document.getElementById('addDebtMuddat').value;
   if (!yangiMaxsulot) { showToast('Maxsulot!', 'error'); return; }
   if (!qoshimchaSumma || qoshimchaSumma <= 0) { showToast('Summa!', 'error'); return; }
@@ -3513,6 +3622,7 @@ async function init() {
   var kData = await supabaseGetKassa();
   kassaTarix = kData || [];
   renderKassa();
+  renderQarzdorlar();
 
   var mData = await supabaseGetMoy();
   moyMijozlar = mData || [];
