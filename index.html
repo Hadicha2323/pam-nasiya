@@ -2353,22 +2353,109 @@ document.querySelectorAll('.nav-item').forEach(function(btn) {
 var customCategories = [];
 var currentCustomCategory = null;
 var CUSTOM_CATEGORIES_KEY = 'pam_custom_categories_v1';
+var CUSTOM_CATEGORIES_TABLE = 'pam_custom_categories';
+var customCategoriesCloudReady = false;
 
-function loadCustomCategories() {
+function getLocalCustomCategories() {
   try {
     var saved = JSON.parse(localStorage.getItem(CUSTOM_CATEGORIES_KEY) || '[]');
-    customCategories = Array.isArray(saved) ? saved.filter(function(c) {
+    return Array.isArray(saved) ? saved.filter(function(c) {
       return c && typeof c.id === 'string' && typeof c.name === 'string' && Array.isArray(c.products);
     }) : [];
-  } catch (e) { customCategories = []; }
+  } catch (e) { return []; }
+}
+
+async function loadCustomCategories() {
+  var localData = getLocalCustomCategories();
+  customCategoriesCloudReady = false;
+
+  try {
+    var result = await supabaseClient
+      .from(CUSTOM_CATEGORIES_TABLE)
+      .select('id,name,products')
+      .order('created_at', { ascending: true });
+
+    if (result.error) throw result.error;
+
+    var cloudData = (result.data || []).map(function(row) {
+      var products = Array.isArray(row.products) ? row.products : [];
+      return {
+        id: String(row.id),
+        name: String(row.name || ''),
+        products: products.filter(function(p) {
+          return p && typeof p.id === 'string' && typeof p.name === 'string';
+        })
+      };
+    });
+
+    customCategoriesCloudReady = true;
+
+    // Avvalgi localStorage ma'lumotlari bulut bo‘sh bo‘lsa bir marta Supabase'ga ko‘chiriladi.
+    if (cloudData.length === 0 && localData.length > 0) {
+      var migration = await supabaseClient.from(CUSTOM_CATEGORIES_TABLE).upsert(
+        localData.map(function(c) {
+          return { id: c.id, name: c.name, products: c.products, updated_at: new Date().toISOString() };
+        }),
+        { onConflict: 'id' }
+      );
+      if (migration.error) throw migration.error;
+      cloudData = localData;
+    }
+
+    customCategories = cloudData;
+    localStorage.setItem(CUSTOM_CATEGORIES_KEY, JSON.stringify(customCategories));
+  } catch (e) {
+    console.error('Ro‘yxatlar Supabase yuklash xatosi:', e);
+    customCategories = localData;
+    showToast('Ro‘yxatlar serverdan yuklanmadi. Internet va Supabase jadvalini tekshiring.', 'warning');
+  }
+
   renderCustomCategories();
   renderSettingsCustomCategories();
 }
 
-function saveCustomCategories() {
+async function saveCustomCategories(category) {
+  // Local nusxa internet uzilganda ham ma'lumot yo‘qolmasligi uchun saqlanadi.
   localStorage.setItem(CUSTOM_CATEGORIES_KEY, JSON.stringify(customCategories));
   renderCustomCategories();
   renderSettingsCustomCategories();
+
+  if (!category || !customCategoriesCloudReady) {
+    if (!customCategoriesCloudReady) {
+      showToast('O‘zgarish qurilmada saqlandi, serverga ulanish kutilmoqda.', 'warning');
+    }
+    return false;
+  }
+
+  try {
+    var result = await supabaseClient.from(CUSTOM_CATEGORIES_TABLE).upsert({
+      id: category.id,
+      name: category.name,
+      products: category.products,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'id' });
+
+    if (result.error) throw result.error;
+    showToast('Supabase serveriga saqlandi!');
+    return true;
+  } catch (e) {
+    console.error('Ro‘yxatni Supabase saqlash xatosi:', e);
+    showToast('Serverga saqlanmadi. Ma’lumot qurilmada vaqtincha saqlandi.', 'warning');
+    return false;
+  }
+}
+
+async function deleteCustomCategoryFromCloud(categoryId) {
+  if (!customCategoriesCloudReady) return false;
+  try {
+    var result = await supabaseClient.from(CUSTOM_CATEGORIES_TABLE).delete().eq('id', categoryId);
+    if (result.error) throw result.error;
+    return true;
+  } catch (e) {
+    console.error('Ro‘yxatni Supabase’dan o‘chirish xatosi:', e);
+    showToast('Serverdan o‘chirishda xatolik yuz berdi.', 'error');
+    return false;
+  }
 }
 
 function createCustomCategory() {
@@ -2379,12 +2466,13 @@ function createCustomCategory() {
   if (customCategories.some(function(c) { return c.name.toLocaleLowerCase() === name.toLocaleLowerCase(); })) {
     showToast('Bu bo‘lim avval yaratilgan!', 'warning'); return;
   }
-  customCategories.push({
+  var category = {
     id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
     name: name, products: []
-  });
+  };
+  customCategories.push(category);
   input.value = '';
-  saveCustomCategories();
+  saveCustomCategories(category);
   showToast('Bo‘lim yaratildi!');
 }
 
@@ -2439,7 +2527,7 @@ function addCustomProduct() {
   }
   category.products.push({ id: 'prd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name: name });
   input.value = '';
-  saveCustomCategories();
+  saveCustomCategories(category);
   renderCustomProducts();
   showToast('Mahsulot qo‘shildi!');
 }
@@ -2476,7 +2564,7 @@ function deleteCustomProduct(productId) {
   var category = customCategories.find(function(c) { return c.id === currentCustomCategory; });
   if (!category) return;
   category.products = category.products.filter(function(p) { return p.id !== productId; });
-  saveCustomCategories();
+  saveCustomCategories(category);
   renderCustomProducts();
   showToast('Mahsulot o‘chirildi!');
 }
@@ -2508,14 +2596,19 @@ function renderSettingsCustomCategories() {
   });
 }
 
-function deleteCustomCategory(categoryId) {
+async function deleteCustomCategory(categoryId) {
   var category = customCategories.find(function(c) { return c.id === categoryId; });
   if (!category) return;
   if (!confirm('"' + category.name + '" bo‘limi va uning barcha mahsulotlari o‘chirilsinmi?')) return;
+
+  var deletedFromCloud = await deleteCustomCategoryFromCloud(categoryId);
   customCategories = customCategories.filter(function(c) { return c.id !== categoryId; });
+  localStorage.setItem(CUSTOM_CATEGORIES_KEY, JSON.stringify(customCategories));
+
   if (currentCustomCategory === categoryId) closeCustomCategory();
-  saveCustomCategories();
-  showToast('Bo‘lim o‘chirildi!');
+  renderCustomCategories();
+  renderSettingsCustomCategories();
+  if (deletedFromCloud || !customCategoriesCloudReady) showToast('Bo‘lim o‘chirildi!');
 }
 
 /* ============================================
@@ -4272,7 +4365,7 @@ async function installPWA() {
    ============================================ */
 async function init() {
   setupAllInputs();
-  loadCustomCategories();
+  await loadCustomCategories();
 
   updatePingUI();
   renderNotifBanner();
